@@ -5,319 +5,374 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Знакомьтесь — Каэл</title>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: ироничный, тёплый, чуть готический — как сам Каэл
-IDEA: вечер в таверне «Соблазнительная Кружка», где за вами наблюдает змея
-PICTURE: места под арты в рамках-змеях; змеиный орнамент между разделами
-COLOUR and TYPE: тень Царства Теней (графит-слива), серебро колец, розово-сиреневый холод глаз; Cormorant + Alegreya Sans
-LAYOUT: одна колонка как у Филиппа, крупный герой, разговоры и слухи карточками
+VOICE: ироничный и тёплый, но в готической рамке — как вечер в таверне
+IDEA: книга-знакомство, по которой ведёшь свечой; серебряная змея-нить тянется вдоль страницы
+PICTURE: арты во весь экран и крупными карточками, мягкий свет под курсором, искры
+COLOUR and TYPE: почти чёрная слива, серебро колец, розово-сиреневый холод глаз; Cormorant Garamond + Alegreya
+LAYOUT: заставка на весь экран, дальше разделы в 1240px: столбец текста + картинка, карточки по три
 */
-:root{color-scheme:dark;--bg:#141118;--bg2:#1c1822;--card:#231e2a;--ink:#ece6ee;--mute:#a99fb0;--silver:#c9c6cf;--eye:#e6a9cf;--line:#3a3242}
+:root{color-scheme:dark;--bg:#0d0a0f;--bg2:#141016;--card:#1a1519;--ink:#efe7ea;--mute:#b3a7ad;--line:#2e2630;--eye:#e3a6c9;--silver:#cfc9d3}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--eye)}a:focus-visible{outline:2px solid var(--eye);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:26px;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Alegreya",Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--eye)}
+:focus-visible{outline:2px solid var(--eye);outline-offset:3px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,76px);margin-bottom:18px}
+h3{font-size:clamp(28px,2.6vw,36px);margin-bottom:10px}
 p{margin:0 0 1em}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(40px,6vw,80px) 0}
-.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(70px,10vw,140px) 0}
+.lead{max-width:640px;color:var(--mute);font-size:19px}
 
-nav{position:sticky;top:0;z-index:5;background:rgba(20,17,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-block:8px;max-width:1000px}
-nav a{color:var(--silver);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover{background:var(--card);color:var(--eye)}
-nav .home{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;color:var(--ink);margin-right:auto}
-@media(max-width:600px){nav{position:static}nav .home{width:100%}}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s}
+nav.solid{background:rgba(13,10,15,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;padding-block:14px;max-width:none}
+nav .home{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--ink);opacity:.85;text-decoration:none;padding:10px 12px;font-size:17px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .2s,color .2s}
+nav .links a:hover{opacity:1;color:var(--eye)}
+@media(max-width:860px){nav .links{display:none}}
 
-.hero{padding:clamp(24px,4vw,48px) 0 clamp(32px,5vw,64px)}
-.hero .wrap{max-width:1000px}
-.art{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.art img{display:block;width:100%;height:100%;object-fit:cover}
-.art svg{display:block;width:100%;height:100%}
-.art figcaption{font-size:14px;color:var(--mute);font-style:italic;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg2)}
-.art.img img{height:auto}
-.hero .art img{aspect-ratio:4/3;max-height:78vh;object-position:50% 35%}
-.hero h1{margin-top:28px}
-.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3vw,28px);color:var(--eye);margin:0}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
-.tall img{max-height:760px;object-fit:cover}
-@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}.tall{max-width:380px;margin-inline:auto;width:100%}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--bg)}
+.hero .bg{position:absolute;inset:0 0 0 30%;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:45% 30%;animation:drift 26s ease-in-out infinite alternate}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(13,10,15,.75) 22%,rgba(13,10,15,0) 55%),linear-gradient(0deg,var(--bg) 0%,rgba(13,10,15,0) 30%),linear-gradient(180deg,rgba(13,10,15,.8) 0%,rgba(13,10,15,0) 18%)}
+@keyframes drift{to{transform:scale(1.07) translateX(-1.5%)}}
+.hero .text{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:120px max(5vw,20px) clamp(60px,9vh,110px)}
+.where{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.2vw,30px);color:var(--eye);margin:0 0 10px}
+.hero h1{font-weight:400;font-size:clamp(64px,10.5vw,150px);line-height:.95;letter-spacing:-.01em;margin-bottom:34px}
+.hero h1 span{display:block}
+.hello{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.45;max-width:540px;margin:0}
+.hello b{font-weight:500;color:var(--eye)}
+@media(max-width:760px){
+  .hero .bg{inset:0}
+  .hero .bg img{object-position:55% 25%}
+  .hero .bg::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(13,10,15,.6) 45%,rgba(13,10,15,.1) 75%),linear-gradient(180deg,rgba(13,10,15,.7) 0%,rgba(13,10,15,0) 20%)}
+}
 
-.intro{border-left:2px solid var(--eye);padding:4px 0 4px 18px;color:var(--mute)}
-.intro b{color:var(--ink);font-weight:500}
+/* appearance */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(32px,5vw,90px);align-items:start}
+.traits{list-style:none;padding:0;margin:28px 0 0}
+.traits li{padding:24px 0;border-top:1px solid var(--line)}
+.traits b{font-weight:700}
+.stick{position:sticky;top:90px}
+.stick img{width:100%;max-height:calc(100vh - 120px);object-fit:cover;object-position:50% 20%}
+.cap{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.stick{position:static;max-width:440px}}
 
-.serp{display:block;width:min(420px,80%);height:28px;margin:0 auto;color:var(--line)}
+/* habits */
+.rows{display:grid;gap:clamp(48px,6vw,88px);margin-top:clamp(40px,5vw,64px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center}
+.row.t{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+.row.t.flip{grid-template-columns:auto minmax(0,1fr)}
+.row.flip .media{order:-1}
+.row .tx{display:flex;flex-direction:column;justify-content:center}
+.row h3{font-size:clamp(36px,4vw,54px);margin-bottom:16px}
+.row .tx>p{font-size:19px}
+.row blockquote{margin:18px 0 0;padding-left:20px;border-left:1px solid var(--eye);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(21px,1.9vw,26px);line-height:1.35;color:var(--eye)}
+.minor{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.minor h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(26px,2.4vw,32px);margin:0 0 8px;line-height:1.1}
+.minor p{color:var(--mute);margin:0}
+.minor blockquote{border-left-color:var(--silver);color:var(--silver);font-size:clamp(19px,1.7vw,22px);margin-top:12px}
+.media{margin:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.media img{width:100%;height:auto;transition:transform 1.4s ease}
+.media:hover img{transform:scale(1.03)}
+.row.t .media{height:min(88vh,820px);aspect-ratio:var(--r);align-self:center}
+.row.t .media img{height:100%;object-fit:cover}
+@media(max-width:860px){.row,.row.t,.row.t.flip{grid-template-columns:minmax(0,1fr)}.row .media{order:-1}.row.t .media{height:auto;width:min(100%,400px);justify-self:center}.row.t .media img{height:auto}}
+/* talk */
+.talkgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:start}
+.qa{padding:28px 0;border-top:1px solid var(--line)}
+.qa .q{color:var(--mute);margin:0 0 6px}
+.qa .a{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,2.3vw,30px);line-height:1.3;margin:0 0 10px}
+.qa .n{color:var(--mute);font-style:italic;margin:0;font-size:17px}
+@media(max-width:860px){.talkgrid{grid-template-columns:minmax(0,1fr)}}
 
-ul.traits{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
-ul.traits li{padding:12px 16px;background:var(--card);border-radius:10px}
-ul.traits b{color:var(--silver);font-weight:700}
-.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+/* rumors */
+.rumorsec{position:relative;overflow:hidden}
+.rumorsec .back{position:absolute;inset:0;opacity:.22}
+.rumorsec .back img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.3)}
+.rumorsec .back::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(13,10,15,.55) 30%,rgba(13,10,15,.55) 70%,var(--bg) 100%)}
+.rumorsec .wrap{position:relative}
+.rumors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:44px}
+.rumor{margin:0;background:rgba(26,21,25,.82);backdrop-filter:blur(4px);padding:28px 28px 26px;border-left:2px solid var(--eye)}
+.rumor p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:23px;line-height:1.35;margin-bottom:14px}
+.rumor cite{font-style:normal;color:var(--mute);font-size:16px}
+.rumorsec .fin{margin-top:36px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--mute)}
+@media(max-width:900px){.rumors{grid-template-columns:minmax(0,1fr)}}
 
-@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}}
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:44px}
+.person{background:var(--card)}
+.person .ph{aspect-ratio:1;overflow:hidden;background:#211a20}
+.person .ph img{width:100%;height:100%;object-fit:cover}
+.person .ph.trio img{object-fit:contain;padding:18px 10px 0;object-position:50% 100%}
+.person .tx{padding:26px 28px 30px}
+.person .who{color:var(--eye);font-size:16px;margin-bottom:10px}
+.person p:last-child{margin:0;color:var(--mute)}
+@media(max-width:900px){.people{grid-template-columns:minmax(0,1fr)}.person .ph{aspect-ratio:16/11}}
 
-.habit{margin:0 0 44px}.habit.duo{margin-bottom:44px}
+/* footer */
+footer{position:relative;min-height:90svh;display:flex;align-items:flex-end;overflow:hidden}
+footer .bg{position:absolute;inset:0}
+footer .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+footer .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(13,10,15,.2) 30%,rgba(13,10,15,.35) 60%,var(--bg) 100%)}
+footer .text{position:relative;max-width:1240px;margin:0 auto;width:100%;padding:0 max(5vw,20px) 60px}
+footer .last{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(34px,5vw,64px);line-height:1.1;margin:0 0 12px;max-width:900px}
+footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 
-blockquote{margin:14px 0 0;padding:0 0 0 18px;border-left:2px solid var(--silver);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--silver)}
+/* candle light & sparks & thread */
+#glow{position:fixed;inset:0;pointer-events:none;z-index:15;background:radial-gradient(260px circle at var(--x,-500px) var(--y,-500px),rgba(255,214,236,.13),rgba(227,166,201,.05) 45%,transparent 70%);mix-blend-mode:screen;transition:opacity .4s}
+#sparks{position:fixed;inset:0;pointer-events:none;z-index:16;width:100%;height:100%}
+#thread{position:fixed;top:0;right:14px;width:46px;height:100vh;pointer-events:none;z-index:21}
+@media(max-width:600px){#thread{right:2px;width:28px}}
+@media(hover:none){#glow,#sparks{display:none}}
 
-.talk{display:grid;gap:16px}
-.qa{background:var(--card);border-radius:12px;padding:18px 20px}
-.qa .q{color:var(--mute);margin-bottom:8px}
-.qa .a{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.4;margin-bottom:8px}
-.qa .n{font-size:15px;color:var(--mute);font-style:italic;margin:0}
-
-.rumors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.rumor{background:var(--card);border-radius:12px;padding:18px 20px;margin:0}
-.rumor p{font-style:italic;margin-bottom:10px}
-.rumor cite{font-style:normal;font-size:15px;color:var(--eye)}
-.note{color:var(--mute);font-size:15px;margin-top:20px}
-
-.people{display:grid;gap:16px}
-.person{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border-radius:12px;padding:16px}
-.person .ava{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
-.person .ava img,.person .ava svg{width:100%;height:100%;object-fit:cover;display:block}
-.person h3{margin-bottom:4px}.person p{margin:0}
-.person .who{font-size:15px;color:var(--mute);margin-bottom:6px}
-@media(max-width:420px){.person{grid-template-columns:64px minmax(0,1fr)}}
-.person.trio{grid-template-columns:minmax(0,1fr)}
-.person .group{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
-
-footer{padding:clamp(40px,6vw,72px) 0 48px;text-align:center}
-footer .art{max-width:760px;margin:0 auto 28px}
-footer .last{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,4vw,36px);color:var(--eye);margin-bottom:18px}
-footer small{color:var(--mute);font-size:14px}
-
-.coil{animation:sway 6s ease-in-out infinite;transform-origin:50% 50%}
-@keyframes sway{50%{transform:rotate(-4deg) translateY(-3px)}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .bg img{animation:none}.js .rv{opacity:1;transform:none;transition:none}#sparks{display:none}}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="serp" viewBox="0 0 420 28">
-      <path d="M4 14 C 40 -2, 70 30, 106 14 S 172 -2, 208 14 S 274 30, 310 14 S 376 -2, 400 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M400 14 q10 -6 14 0 q-4 6 -14 0z" fill="currentColor"/>
-      <circle cx="409" cy="12.5" r="1.2" fill="#e6a9cf"/>
-    </symbol>
-    <symbol id="ph" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="300" fill="#1c1822"/>
-      <circle cx="200" cy="150" r="140" fill="#231e2a"/>
-      <g class="coil" fill="none" stroke="#3a3242" stroke-width="10" stroke-linecap="round">
-        <path d="M200 70 C 270 70, 290 150, 230 175 C 170 200, 130 160, 165 130 C 195 105, 240 130, 220 160"/>
-      </g>
-      <path d="M200 70 q-14 -8 -22 2 q8 10 22 -2z" fill="#3a3242"/>
-      <circle cx="186" cy="70" r="2.2" fill="#e6a9cf"/>
-    </symbol>
-  </defs>
-</svg>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<svg id="thread" aria-hidden="true" preserveAspectRatio="none"><path id="tpath" fill="none" stroke="#c98bb3" stroke-width="1.6" stroke-linecap="round"/><circle id="thead" r="4" fill="#e3a6c9"/></svg>
 
-<nav aria-label="Разделы">
+<nav id="nav" aria-label="Разделы">
   <div class="wrap">
     <a class="home" href="#top">Каэл</a>
-    <a href="#vid">Как он выглядит</a>
-    <a href="#vecher">За вечер</a>
-    <a href="#razgovor">Разговор</a>
-    <a href="#sluhi">Слухи</a>
-    <a href="#ryadom">Кто рядом</a>
+    <div class="links">
+      <a href="#vid">Внешность</a>
+      <a href="#vecher">За вечер</a>
+      <a href="#razgovor">Если подсесть</a>
+      <a href="#sluhi">Слухи</a>
+      <a href="#ryadom">Кто рядом</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <figure class="art img">
-      <img src="img/hero-cards.jpg" width="1024" height="768" alt="Каэл развалился в кресле за карточным столом в полутёмной таверне, с кубком в руке">
-      <figcaption>«Соблазнительная Кружка», поздний вечер. Ставки растут. Совесть — нет.</figcaption>
-    </figure>
-    <h1>Знакомьтесь — Каэл.</h1>
-    <p class="tag">Проблемы? Какие проблемы?</p>
+  <div class="bg"><img src="img/hero-cards.jpg" width="1024" height="768" alt="Каэл развалился в кресле за карточным столом в полутёмной таверне, с кубком в руке"></div>
+  <div class="text">
+    <p class="where">«Соблазнительная Кружка», поздний вечер</p>
+    <h1><span>Знакомьтесь</span><span>— Каэл</span></h1>
+    <p class="hello">Ребята, я собрала эту страницу, чтобы вы заранее присмотрелись к моему персонажу. Никаких спойлеров — только то, что ваши герои увидят за первый вечер в таверне. <b>— Настя</b></p>
   </div>
 </header>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <p class="intro">Привет! Это страничка моего персонажа — чтобы вы знали, с кем будете делить костёр, дорогу и, скорее всего, последний кусок пирога. Здесь только то, что видно со стороны, без спойлеров. Остальное узнаете в игре. <b>— Настя</b></p>
-  </div>
-</section>
-
-<svg class="serp" aria-hidden="true"><use href="#serp"/></svg>
-
 <section class="band" id="vid">
-  <div class="wrap">
-    <h2>Как он выглядит</h2>
-    <div class="side">
+  <div class="wrap split">
+    <div class="rv">
+      <h2>Как он выглядит</h2>
+      <p class="lead">Вон он — в лучшем кресле зала, ноги на соседнем стуле, в руке чужой, кажется, кубок. На вид — беспечный красавчик, который никуда не спешит. Только глаза не смеются, даже когда смеётся он сам.</p>
       <ul class="traits">
-        <li><b>Шадар-кай.</b> Выходец из Царства Теней. Ему восемьдесят, по-человечески — лет двадцать два, и ведёт он себя ровно на них.</li>
-        <li><b>Волосы.</b> Белое каре, зачёсанное назад. Всегда. Даже после драки.</li>
-        <li><b>Глаза.</b> Холодные, розово-сиреневые. Улыбается он тепло, а глаза в этом не участвуют.</li>
-        <li><b>Руки.</b> Серебряные кольца на нескольких пальцах, короткий тёмный маникюр. Руки чистые и очень быстрые.</li>
-        <li><b>Змеи.</b> На спине и плечах татуировка переплетённых змей. Видна, если рубашка сползёт с плеча, а сползает она часто.</li>
-        <li><b>С собой.</b> Арбалет, колода карт, флейта Пана и выражение лица «я тут ни при чём».</li>
+        <li><b>Шадар-кай из Царства Теней.</b> Ему восемьдесят лет — по-человечески около двадцати двух, и ведёт он себя ровно на них.</li>
+        <li><b>Белое каре, зачёсанное назад.</b> Всегда. Даже после драки — особенно после драки.</li>
+        <li><b>Холодные розово-сиреневые глаза.</b> Улыбается он тепло, а глаза в этом не участвуют.</li>
+        <li><b>Серебряные кольца и короткий тёмный маникюр.</b> Руки чистые, ухоженные и очень быстрые.</li>
+        <li><b>Татуировка змей на спине и плечах.</b> Видна, если рубашка сползёт с плеча, а сползает она часто.</li>
+        <li><b>С собой:</b> арбалет, колода карт, флейта Пана и выражение лица «я тут ни при чём».</li>
       </ul>
-      <figure class="art img tall">
-        <img src="img/full.jpg" width="528" height="1248" alt="Каэл в полный рост: чёрный костюм, лиловое накидное одеяние с узорами, серебряные кольца" loading="lazy">
-        <figcaption>Если улыбается вам — проверьте кошелёк.</figcaption>
-      </figure>
     </div>
+    <figure class="stick rv" style="margin:0">
+      <img src="img/full.jpg" width="528" height="1248" alt="Каэл в полный рост: чёрный костюм, лиловое одеяние с узорами, серебряные кольца" loading="lazy">
+      <figcaption class="cap">Если улыбается вам — проверьте кошелёк.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="band alt" id="vecher">
+<section class="band" id="vecher" style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Что вы заметите за вечер</h2>
-
-    <div class="habit">
-      <h3>Он занял лучшее кресло</h3>
-      <p>Каэл входит в любую комнату и сразу находит самое удобное место. Обычно оно у двери или у открытого окна: в тесных комнатах без выхода ему не по себе. Там он и проведёт вечер — полулёжа, с ногами на соседнем стуле, всем видом показывая, что спешить некуда.</p>
-      <blockquote>«Брат всё распланирует. Моя задача — морально его поддерживать. Отсюда».</blockquote>
+    <div class="rv">
+      <h2>Что вы заметите за вечер</h2>
+      <p class="lead">Ленивый, разговорчивый, вечно полулёжа. Но если понаблюдать пару часов, станет ясно: этот парень замечает всё, а сам попадается редко.</p>
     </div>
-
-    <div class="habit">
-      <h3>Карты</h3>
-      <p>Колода всегда при нём, и через полчаса он уже за столом с местными картёжниками. Играет азартно и с удовольствием, проигрывает красиво. Выигрывает подозрительно часто, но поймать его ещё никому не удавалось.</p>
-      <blockquote>«Удача — это навык. Как и умение вовремя встать из-за стола».</blockquote>
-    </div>
-
-    <div class="habit">
-      <h3>Флейта</h3>
-      <p>Когда скучно, он достаёт флейту Пана и играет что-нибудь лёгкое — иногда отвратительно, иногда так, что зал замолкает. Красивые вещи и музыку он любит искренне: это, пожалуй, единственное, к чему Каэл относится всерьёз.</p>
-      <blockquote>«Нет, я не бард. Барды работают, а я так, для души».</blockquote>
-    </div>
-
-    <div class="habit duo">
-      <div>
-        <h3>Он двигается слишком легко</h3>
-        <p>Ленивый, сонный, вечно полулёжа — пока что-нибудь не случится. Тогда Каэл оказывается на перилах, на крыше, вниз головой посреди переулка, и вы так и не успеваете понять, когда он встал. Двигается он тихо, легко и немного напоказ.</p>
-        <blockquote>«Меня учила лягушка. Не смейтесь, она вас тоже уложит».</blockquote>
-      </div>
-      <figure class="art img tall">
-        <img src="img/acro.jpg" width="528" height="1248" alt="Каэл в прыжке вниз головой в ночном переулке, с клинком в руке" loading="lazy">
-        <figcaption>Переулок, ночь. Кто-то явно пожалел, что погнался.</figcaption>
-      </figure>
-    </div>
-
-    <div class="habit" style="margin-bottom:0">
-      <h3>Он подкалывает брата</h3>
-      <p>Касель встаёт ни свет ни заря и тренируется, Каэл встаёт к обеду и комментирует. Но если присмотреться, видно: он не выпускает брата из виду ни на минуту.</p>
-      <blockquote>«Он у нас боевая машина для охоты на родительскую похвалу. Я — сопровождение».</blockquote>
+    <div class="rows">
+      <article class="row rv">
+        <div class="tx">
+          <h3>Играет в карты</h3>
+          <p>Колода всегда при нём, и через полчаса он уже за столом с местными картёжниками. Играет азартно, проигрывает красиво, выигрывает подозрительно часто. Поймать его ещё никому не удавалось.</p>
+          <blockquote>«Удача — это навык. Как и умение вовремя встать из-за стола».</blockquote>
+        </div>
+        <figure class="media"><img src="img/hero-cards.jpg" width="1024" height="768" alt="Каэл за карточным столом в таверне" loading="lazy"></figure>
+      </article>
+      <article class="row t flip rv">
+        <div class="tx">
+          <h3>Очаровывает всех</h3>
+          <p>Через час он знает по имени повариху, конюха и половину завсегдатаев. Кто-то после разговора с ним уходит лучшим другом, кто-то — без кошелька и с очень недоумённым лицом.</p>
+          <blockquote>«Да ладно вам. Давайте обнимемся».</blockquote>
+          <div class="minor">
+            <h4>Сидит у двери</h4>
+            <p>Всегда выбирает место у выхода или открытого окна. В тесных комнатах без выхода ему заметно не по себе.</p>
+            <blockquote>«Брат всё распланирует. Моя задача — морально поддерживать. Отсюда».</blockquote>
+          </div>
+          <div class="minor">
+            <h4>Играет на флейте</h4>
+            <p>Когда скучно — достаёт флейту Пана. Иногда отвратительно, иногда так, что зал замолкает. Красивые вещи и музыку он любит всерьёз.</p>
+            <blockquote>«Нет, я не бард. Барды работают, а я — для души».</blockquote>
+          </div>
+        </div>
+        <figure class="media" style="--r:672/1024"><img src="img/tavern.jpg" width="672" height="1024" alt="Каэл у входа в таверну широко улыбается и протягивает руку хмурым посетителям" loading="lazy"></figure>
+      </article>
+      <article class="row t rv">
+        <div class="tx">
+          <h3>Двигается слишком легко</h3>
+          <p>Пока ничего не случилось — спит на ходу. Как только случилось — он уже на перилах, на крыше, вниз головой посреди переулка, и вы так и не поняли, когда он встал.</p>
+          <blockquote>«Меня учила лягушка. Не смейтесь, она и вас уложит».</blockquote>
+          <div class="minor">
+            <h4>Подкалывает брата</h4>
+            <p>Касель встаёт до рассвета и тренируется, Каэл встаёт к обеду и комментирует. Но брата из виду не выпускает ни на минуту.</p>
+            <blockquote>«Он у нас боевая машина для охоты на родительскую похвалу. Я — сопровождение».</blockquote>
+          </div>
+        </div>
+        <figure class="media" style="--r:528/1248"><img src="img/acro.jpg" width="528" height="1248" alt="Каэл в прыжке вниз головой в ночном переулке, с клинком" loading="lazy"></figure>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="band" id="razgovor">
-  <div class="wrap">
-    <div class="duo">
-      <div>
+  <div class="wrap talkgrid">
+    <figure class="stick rv" style="margin:0">
+      <img src="img/closeup.jpg" width="816" height="816" alt="Крупный план: Каэл ухмыляется, в облачке надпись «Проблемы? Какие проблемы?»" loading="lazy">
+    </figure>
+    <div>
+      <div class="rv">
         <h2>Если подсесть к нему</h2>
-        <p>Каэл обаятелен, разговорчив и охотно болтает с кем угодно. Отвечает честно — по крайней мере, так кажется.</p>
+        <p class="lead">Каэл охотно болтает с кем угодно. Отвечает честно — по крайней мере, так кажется.</p>
       </div>
-      <figure class="art img">
-        <img src="img/closeup.jpg" width="816" height="816" alt="Крупный план: Каэл ухмыляется, в облачке надпись «Проблемы? Какие проблемы?»" loading="lazy">
-      </figure>
-    </div>
-    <div class="talk">
-      <div class="qa">
-        <div class="q">— Откуда ты?</div>
-        <p class="a">— Из места, где все очень серьёзно и очень красиво грустят. Мне не подошло.</p>
-        <p class="n">Он смеётся. Про Царство Теней говорит с иронией, как про старую скучную родню.</p>
-      </div>
-      <div class="qa">
-        <div class="q">— Касель — твой брат?</div>
-        <p class="a">— Старший. На десять минут. Он вам об этом напомнит.</p>
-        <p class="n">Они двойняшки. Похожи лицом и не похожи больше ничем.</p>
-      </div>
-      <div class="qa">
-        <div class="q">— Зачем вы в дороге?</div>
-        <p class="a">— Брат кое-кого ищет. А я присматриваю за братом, чтобы он сам не потерялся.</p>
-        <p class="n">Если спросить, кого именно ищут, Каэл быстро переводит разговор: на погоду, на ваши сапоги, на что угодно.</p>
-      </div>
-      <div class="qa">
-        <div class="q">— А что было дома?</div>
-        <p class="a">— Дома больше нет. Зато теперь есть таверна с лучшим пирогом в округе. Хотите, расскажу про пирог?</p>
-        <p class="n">Улыбка не сходит с лица. В тяжёлые разговоры он не идёт — уходит от них так же ловко, как от ударов.</p>
-      </div>
-      <div class="qa">
-        <div class="q">— Ты герой?</div>
-        <p class="a">— Упаси боги. Помогу, если надо. Но побыстрее — и дальше по своим делам.</p>
-        <p class="n">И всё же помогает. Особенно тем, кого заперли или бросили, — тут он не торгуется.</p>
-      </div>
+      <div class="qa rv"><p class="q">— Откуда ты?</p><p class="a">— Из места, где все очень серьёзно и очень красиво грустят. Мне не подошло.</p><p class="n">Смеётся. Про Царство Теней говорит как про скучную старую родню.</p></div>
+      <div class="qa rv"><p class="q">— Касель — твой брат?</p><p class="a">— Старший. На десять минут. Он вам об этом напомнит.</p><p class="n">Двойняшки. Похожи лицом — и больше ничем.</p></div>
+      <div class="qa rv"><p class="q">— Зачем вы в дороге?</p><p class="a">— Брат кое-кого ищет. А я присматриваю за братом, чтобы он сам не потерялся.</p><p class="n">Спросите, кого именно, — и разговор тут же свернёт на погоду, ваши сапоги или что угодно ещё.</p></div>
+      <div class="qa rv"><p class="q">— А что было дома?</p><p class="a">— Дома больше нет. Зато есть таверна с лучшим пирогом в округе. Рассказать про пирог?</p><p class="n">Улыбка не сходит с лица. От тяжёлых разговоров он уходит так же ловко, как от ударов.</p></div>
+      <div class="qa rv"><p class="q">— Ты герой?</p><p class="a">— Упаси боги. Помогу, если надо. Но побыстрее — и дальше по своим делам.</p><p class="n">И всё же помогает. Особенно тем, кого заперли или бросили, — тут он не торгуется.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="sluhi">
+<section class="band rumorsec" id="sluhi">
+  <div class="back" aria-hidden="true"><img src="img/tavern.jpg" alt="" loading="lazy"></div>
   <div class="wrap">
-    <div class="duo">
-      <div>
-        <h2>Что болтают у стойки</h2>
-        <p>О Каэле в «Кружке» говорят много. Обычно — после очередного вечера, который закончился у входа, толпой недовольных и одним очень довольным шадар-кай.</p>
-      </div>
-      <figure class="art img tall">
-        <img src="img/tavern.jpg" width="672" height="1024" alt="Каэл у входа в таверну с вывеской-кружкой, широко улыбается и протягивает руку, позади хмурые посетители" loading="lazy">
-        <figcaption>«Да ладно вам, давайте обнимемся».</figcaption>
-      </figure>
+    <div class="rv">
+      <h2>Что болтают у стойки</h2>
+      <p class="lead">О Каэле в «Кружке» говорят много — обычно после вечера, который закончился у входа толпой недовольных и одним очень довольным шадар-кай.</p>
     </div>
     <div class="rumors">
-      <figure class="rumor"><p>«Я их обоих вырастил. Один — моя гордость, второй — мой вечный повод для седины. Иногда они меняются местами».</p><cite>— Бенни, хозяин таверны</cite></figure>
-      <figure class="rumor"><p>«Ключ от кладовой пропадал ровно в те дни, когда тут гостил этот беловолосый. Совпадение, конечно».</p><cite>— кухарка</cite></figure>
-      <figure class="rumor"><p>«Про уксус лучше не спрашивайте. Бенни до сих пор морщится».</p><cite>— служанка</cite></figure>
-      <figure class="rumor"><p>«Не садитесь с ним играть. Или садитесь — но тогда не жалуйтесь».</p><cite>— картёжник за дальним столом</cite></figure>
-      <figure class="rumor"><p>«Говорят, его учила лягушка. Настоящая, грунг. И, судя по тому, как он двигается, учила хорошо».</p><cite>— заезжий наёмник</cite></figure>
-      <figure class="rumor"><p>«Он молился, чтобы они тут остались. Это он-то, который нигде не задерживается».</p><cite>— бард у камина</cite></figure>
+      <figure class="rumor rv"><p>«Я их обоих вырастил. Один — моя гордость, второй — мой вечный повод для седины. Иногда они меняются местами».</p><cite>— Бенни, хозяин таверны</cite></figure>
+      <figure class="rumor rv"><p>«Ключ от кладовой пропадал ровно в те дни, когда тут гостил этот беловолосый. Совпадение, конечно».</p><cite>— кухарка</cite></figure>
+      <figure class="rumor rv"><p>«Про уксус лучше не спрашивайте. Бенни до сих пор морщится».</p><cite>— служанка</cite></figure>
+      <figure class="rumor rv"><p>«Не садитесь с ним играть. Или садитесь — но тогда не жалуйтесь».</p><cite>— картёжник за дальним столом</cite></figure>
+      <figure class="rumor rv"><p>«Говорят, его учила лягушка. Настоящая, грунг. И, судя по тому, как он двигается, учила хорошо».</p><cite>— заезжий наёмник</cite></figure>
+      <figure class="rumor rv"><p>«Он молился, чтобы они тут остались. Это он-то, который нигде не задерживается».</p><cite>— бард у камина</cite></figure>
     </div>
-    <p class="note">Чему верить — решайте сами.</p>
+    <p class="fin rv">Чему верить — решайте сами.</p>
   </div>
 </section>
 
-<section class="band" id="ryadom">
+<section class="band" id="ryadom" style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Кто рядом</h2>
+    <h2 class="rv">Кто рядом</h2>
     <div class="people">
-      <div class="person">
-        <div class="ava"><img src="img/kassel.jpg" alt="Касель, брат Каэла" loading="lazy"></div>
-        <div>
-          <h3>Касель</h3>
-          <p class="who">Брат-двойняшка · персонаж Юли</p>
-          <p>Старательный, ответственный, дисциплинированный — полная противоположность. Каэл над ним смеётся, но идёт за ним куда угодно и очень хочет, чтобы брат не забывал жить.</p>
-        </div>
-      </div>
-      <div class="person">
-        <div class="ava"><img src="img/benny.jpg" alt="Бенни, полуэльф-бард с лютней" loading="lazy"></div>
-        <div>
-          <h3>Бенни</h3>
-          <p class="who">Полуэльф-бард, бывший приключенец</p>
-          <p>Хозяин «Соблазнительной Кружки». Приютил братьев, когда им некуда было идти, и вырастил как своих. Ради благодарности ему Каэл и помогает людям — хоть никогда в этом не признается.</p>
-        </div>
-      </div>
-      <div class="person trio">
-        <img class="group" src="img/trio.png" width="680" height="485" alt="Слева направо: Лин — синяя лягушка-грунг, Нев — заяц с посохом, Георгий — гусь-воин в красном плаще с мечом" loading="lazy">
-        <div>
-          <h3>Георгий, Нев и Лин</h3>
-          <p class="who">Слева направо: Лин (лягушка), Нев (заяц), Георгий (гусь) — герои, заглянувшие в таверну</p>
-          <p>Учили братьев всему, что умели. Георгий занимался с Каселем, Нев гонял обоих в спаррингах, а Лин, плут-грунг, сделала из Каэла того, кем он стал.</p>
-        </div>
-      </div>
+      <article class="person rv">
+        <div class="ph"><img src="img/kassel.jpg" alt="Касель, брат Каэла" loading="lazy"></div>
+        <div class="tx"><h3>Касель</h3><p class="who">Брат-двойняшка · персонаж Юли</p><p>Старательный, ответственный, дисциплинированный — полная противоположность. Каэл над ним смеётся, но идёт за ним куда угодно и очень хочет, чтобы брат не забывал жить.</p></div>
+      </article>
+      <article class="person rv">
+        <div class="ph"><img src="img/benny.jpg" alt="Бенни, полуэльф-бард с лютней" loading="lazy"></div>
+        <div class="tx"><h3>Бенни</h3><p class="who">Полуэльф-бард, хозяин таверны</p><p>Бывший приключенец. Приютил братьев, когда им некуда было идти, и вырастил как своих. Ради благодарности ему Каэл и помогает людям — хоть никогда в этом не признается.</p></div>
+      </article>
+      <article class="person rv">
+        <div class="ph trio"><img src="img/trio.png" alt="Слева направо: Лин — синяя лягушка-грунг, Нев — заяц с посохом, Георгий — гусь-воин в красном плаще" loading="lazy"></div>
+        <div class="tx"><h3>Лин, Нев и Георгий</h3><p class="who">Лягушка, заяц и гусь — герои, заглянувшие в таверну</p><p>Учили братьев всему, что умели. Георгий занимался с Каселем, Нев гонял обоих в спаррингах, а Лин, плут-грунг, сделала из Каэла того, кем он стал.</p></div>
+      </article>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <figure class="art img">
-      <img src="img/young.jpg" width="1024" height="768" alt="Юный Каэл в тёмном плаще бежит прочь от горящего города в тумане" loading="lazy">
-      <figcaption>Много лет назад. Ночь, о которой он рассказывает только шутками.</figcaption>
-    </figure>
-    <p class="last">«Ну что, идём? Только не слишком быстро».</p>
-    <p><a href="#top">Наверх</a></p>
-    <small>Каэла играет Настя</small>
+  <div class="bg"><img src="img/young.jpg" alt="Юный Каэл в тёмном плаще бежит прочь от горящего города в тумане" loading="lazy"></div>
+  <div class="text rv">
+    <p class="cap" style="margin:0 0 10px">Царство Теней, много лет назад. Об этой ночи он рассказывает только шутками.</p>
+    <p class="last">«Я хотел сбежать всего на одну ночь. Кто же знал, что возвращаться будет некуда».</p>
+    <p class="small"><a href="#top">Наверх</a><span>Каэла играет Настя</span></p>
   </div>
 </footer>
 
+<script>
+{
+  const nav=document.getElementById('nav');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nav background after hero
+  const onScroll=()=>{nav.classList.toggle('solid',scrollY>60);drawThread()};
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*0.12)+'s';io.observe(el)});
+
+  // serpent thread
+  const svg=document.getElementById('thread'),path=document.getElementById('tpath'),head=document.getElementById('thead');
+  let plen=0;
+  const buildThread=()=>{
+    const w=svg.clientWidth,h=svg.clientHeight,mid=w/2,amp=w*.32,n=7;
+    let d=`M${mid} 0`;
+    for(let i=0;i<n;i++){const y0=h*i/n,y1=h*(i+1)/n,s=i%2?1:-1;d+=` C${mid+s*amp} ${y0+(y1-y0)*.3},${mid+s*amp} ${y0+(y1-y0)*.7},${mid} ${y1}`}
+    path.setAttribute('d',d);plen=path.getTotalLength();path.style.strokeDasharray=plen;drawThread();
+  };
+  function drawThread(){
+    if(!plen)return;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,max>0?scrollY/max:0));
+    path.style.strokeDashoffset=plen*(1-p);
+    const pt=path.getPointAtLength(plen*p);head.setAttribute('cx',pt.x);head.setAttribute('cy',Math.max(4,pt.y));
+  }
+  const ro=new ResizeObserver(buildThread);ro.observe(svg);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // candle glow + sparks
+  const glow=document.getElementById('glow'),cv=document.getElementById('sparks'),ctx=cv.getContext('2d');
+  const fine=matchMedia('(hover: hover)').matches;
+  let parts=[],run=false,dpr=1;
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
+  size();addEventListener('resize',size);
+  const cols=['255,214,236','227,166,201','207,201,211','255,226,190'];
+  const tick=()=>{
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(p=>p.l>0);
+    for(const p of parts){
+      p.x+=p.vx;p.y+=p.vy;p.vy-=.015;p.vx*=.98;p.l-=1;
+      const a=Math.max(0,p.l/p.m);
+      ctx.beginPath();ctx.fillStyle=`rgba(${p.c},${a*.9})`;ctx.shadowColor=`rgba(${p.c},${a})`;ctx.shadowBlur=8*dpr;
+      ctx.arc(p.x*dpr,p.y*dpr,p.r*dpr*a+.3,0,Math.PI*2);ctx.fill();
+    }
+    if(parts.length)requestAnimationFrame(tick);else run=false;
+  };
+  if(fine){
+    let lx=0,ly=0;
+    addEventListener('pointermove',e=>{
+      glow.style.setProperty('--x',e.clientX+'px');glow.style.setProperty('--y',e.clientY+'px');
+      if(reduce)return;
+      const dist=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;
+      const k=Math.min(3,1+Math.floor(dist/18));
+      for(let i=0;i<k;i++){const m=40+Math.random()*40;parts.push({x:e.clientX+(Math.random()-.5)*6,y:e.clientY+(Math.random()-.5)*6,vx:(Math.random()-.5)*.9,vy:-.2-Math.random()*.6,r:.8+Math.random()*1.6,l:m,m,c:cols[Math.random()*cols.length|0]})}
+      if(parts.length>220)parts.splice(0,parts.length-220);
+      if(!run){run=true;requestAnimationFrame(tick)}
+    },{passive:true});
+    document.addEventListener('pointerleave',()=>{glow.style.setProperty('--x','-500px')});
+  }
+}
+</script>
 </body>
 </html>
