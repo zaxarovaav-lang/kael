@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Знакомьтесь — Каэл</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ироничный, тёплый, чуть готический — как сам Каэл
+IDEA: вечер в таверне «Соблазнительная Кружка», где за вами наблюдает змея
+PICTURE: места под арты в рамках-змеях; змеиный орнамент между разделами
+COLOUR and TYPE: тень Царства Теней (графит-слива), серебро колец, розово-сиреневый холод глаз; Cormorant + Alegreya Sans
+LAYOUT: одна колонка как у Филиппа, крупный герой, разговоры и слухи карточками
+*/
+:root{color-scheme:dark;--bg:#141118;--bg2:#1c1822;--card:#231e2a;--ink:#ece6ee;--mute:#a99fb0;--silver:#c9c6cf;--eye:#e6a9cf;--line:#3a3242}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--eye)}a:focus-visible{outline:2px solid var(--eye);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:26px;font-weight:600}
+p{margin:0 0 1em}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.alt{background:var(--bg2)}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(20,17,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-block:8px;max-width:1000px}
+nav a{color:var(--silver);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--card);color:var(--eye)}
+nav .home{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;color:var(--ink);margin-right:auto}
+@media(max-width:600px){nav{position:static}nav .home{width:100%}}
+
+.hero{padding:clamp(24px,4vw,48px) 0 clamp(32px,5vw,64px)}
+.hero .wrap{max-width:1000px}
+.art{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.art svg{display:block;width:100%;height:100%}
+.art figcaption{font-size:14px;color:var(--mute);font-style:italic;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg2)}
+.art.img img{height:auto}
+.hero .art img{aspect-ratio:4/3;max-height:78vh;object-position:50% 35%}
+.hero h1{margin-top:28px}
+.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3vw,28px);color:var(--eye);margin:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
+.tall img{max-height:760px;object-fit:cover}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}.tall{max-width:380px;margin-inline:auto;width:100%}}
+
+.intro{border-left:2px solid var(--eye);padding:4px 0 4px 18px;color:var(--mute)}
+.intro b{color:var(--ink);font-weight:500}
+
+.serp{display:block;width:min(420px,80%);height:28px;margin:0 auto;color:var(--line)}
+
+ul.traits{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+ul.traits li{padding:12px 16px;background:var(--card);border-radius:10px}
+ul.traits b{color:var(--silver);font-weight:700}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+
+@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}}
+
+.habit{margin:0 0 44px}.habit.duo{margin-bottom:44px}
+
+blockquote{margin:14px 0 0;padding:0 0 0 18px;border-left:2px solid var(--silver);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--silver)}
+
+.talk{display:grid;gap:16px}
+.qa{background:var(--card);border-radius:12px;padding:18px 20px}
+.qa .q{color:var(--mute);margin-bottom:8px}
+.qa .a{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.4;margin-bottom:8px}
+.qa .n{font-size:15px;color:var(--mute);font-style:italic;margin:0}
+
+.rumors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.rumor{background:var(--card);border-radius:12px;padding:18px 20px;margin:0}
+.rumor p{font-style:italic;margin-bottom:10px}
+.rumor cite{font-style:normal;font-size:15px;color:var(--eye)}
+.note{color:var(--mute);font-size:15px;margin-top:20px}
+
+.people{display:grid;gap:16px}
+.person{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border-radius:12px;padding:16px}
+.person .ava{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.person .ava img,.person .ava svg{width:100%;height:100%;object-fit:cover;display:block}
+.person h3{margin-bottom:4px}.person p{margin:0}
+.person .who{font-size:15px;color:var(--mute);margin-bottom:6px}
+@media(max-width:420px){.person{grid-template-columns:64px minmax(0,1fr)}}
+.person.trio{grid-template-columns:minmax(0,1fr)}
+.person .group{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+
+footer{padding:clamp(40px,6vw,72px) 0 48px;text-align:center}
+footer .art{max-width:760px;margin:0 auto 28px}
+footer .last{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,4vw,36px);color:var(--eye);margin-bottom:18px}
+footer small{color:var(--mute);font-size:14px}
+
+.coil{animation:sway 6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes sway{50%{transform:rotate(-4deg) translateY(-3px)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="serp" viewBox="0 0 420 28">
+      <path d="M4 14 C 40 -2, 70 30, 106 14 S 172 -2, 208 14 S 274 30, 310 14 S 376 -2, 400 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M400 14 q10 -6 14 0 q-4 6 -14 0z" fill="currentColor"/>
+      <circle cx="409" cy="12.5" r="1.2" fill="#e6a9cf"/>
+    </symbol>
+    <symbol id="ph" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="300" fill="#1c1822"/>
+      <circle cx="200" cy="150" r="140" fill="#231e2a"/>
+      <g class="coil" fill="none" stroke="#3a3242" stroke-width="10" stroke-linecap="round">
+        <path d="M200 70 C 270 70, 290 150, 230 175 C 170 200, 130 160, 165 130 C 195 105, 240 130, 220 160"/>
+      </g>
+      <path d="M200 70 q-14 -8 -22 2 q8 10 22 -2z" fill="#3a3242"/>
+      <circle cx="186" cy="70" r="2.2" fill="#e6a9cf"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Разделы">
+  <div class="wrap">
+    <a class="home" href="#top">Каэл</a>
+    <a href="#vid">Как он выглядит</a>
+    <a href="#vecher">За вечер</a>
+    <a href="#razgovor">Разговор</a>
+    <a href="#sluhi">Слухи</a>
+    <a href="#ryadom">Кто рядом</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <figure class="art img">
+      <img src="img/hero-cards.jpg" width="1024" height="768" alt="Каэл развалился в кресле за карточным столом в полутёмной таверне, с кубком в руке">
+      <figcaption>«Соблазнительная Кружка», поздний вечер. Ставки растут. Совесть — нет.</figcaption>
+    </figure>
+    <h1>Знакомьтесь — Каэл.</h1>
+    <p class="tag">Проблемы? Какие проблемы?</p>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="intro">Привет! Это страничка моего персонажа — чтобы вы знали, с кем будете делить костёр, дорогу и, скорее всего, последний кусок пирога. Здесь только то, что видно со стороны, без спойлеров. Остальное узнаете в игре. <b>— Настя</b></p>
+  </div>
+</section>
+
+<svg class="serp" aria-hidden="true"><use href="#serp"/></svg>
+
+<section class="band" id="vid">
+  <div class="wrap">
+    <h2>Как он выглядит</h2>
+    <div class="side">
+      <ul class="traits">
+        <li><b>Шадар-кай.</b> Выходец из Царства Теней. Ему восемьдесят, по-человечески — лет двадцать два, и ведёт он себя ровно на них.</li>
+        <li><b>Волосы.</b> Белое каре, зачёсанное назад. Всегда. Даже после драки.</li>
+        <li><b>Глаза.</b> Холодные, розово-сиреневые. Улыбается он тепло, а глаза в этом не участвуют.</li>
+        <li><b>Руки.</b> Серебряные кольца на нескольких пальцах, короткий тёмный маникюр. Руки чистые и очень быстрые.</li>
+        <li><b>Змеи.</b> На спине и плечах татуировка переплетённых змей. Видна, если рубашка сползёт с плеча, а сползает она часто.</li>
+        <li><b>С собой.</b> Арбалет, колода карт, флейта Пана и выражение лица «я тут ни при чём».</li>
+      </ul>
+      <figure class="art img tall">
+        <img src="img/full.jpg" width="528" height="1248" alt="Каэл в полный рост: чёрный костюм, лиловое накидное одеяние с узорами, серебряные кольца" loading="lazy">
+        <figcaption>Если улыбается вам — проверьте кошелёк.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="vecher">
+  <div class="wrap">
+    <h2>Что вы заметите за вечер</h2>
+
+    <div class="habit">
+      <h3>Он занял лучшее кресло</h3>
+      <p>Каэл входит в любую комнату и сразу находит самое удобное место. Обычно оно у двери или у открытого окна: в тесных комнатах без выхода ему не по себе. Там он и проведёт вечер — полулёжа, с ногами на соседнем стуле, всем видом показывая, что спешить некуда.</p>
+      <blockquote>«Брат всё распланирует. Моя задача — морально его поддерживать. Отсюда».</blockquote>
+    </div>
+
+    <div class="habit">
+      <h3>Карты</h3>
+      <p>Колода всегда при нём, и через полчаса он уже за столом с местными картёжниками. Играет азартно и с удовольствием, проигрывает красиво. Выигрывает подозрительно часто, но поймать его ещё никому не удавалось.</p>
+      <blockquote>«Удача — это навык. Как и умение вовремя встать из-за стола».</blockquote>
+    </div>
+
+    <div class="habit">
+      <h3>Флейта</h3>
+      <p>Когда скучно, он достаёт флейту Пана и играет что-нибудь лёгкое — иногда отвратительно, иногда так, что зал замолкает. Красивые вещи и музыку он любит искренне: это, пожалуй, единственное, к чему Каэл относится всерьёз.</p>
+      <blockquote>«Нет, я не бард. Барды работают, а я так, для души».</blockquote>
+    </div>
+
+    <div class="habit duo">
+      <div>
+        <h3>Он двигается слишком легко</h3>
+        <p>Ленивый, сонный, вечно полулёжа — пока что-нибудь не случится. Тогда Каэл оказывается на перилах, на крыше, вниз головой посреди переулка, и вы так и не успеваете понять, когда он встал. Двигается он тихо, легко и немного напоказ.</p>
+        <blockquote>«Меня учила лягушка. Не смейтесь, она вас тоже уложит».</blockquote>
+      </div>
+      <figure class="art img tall">
+        <img src="img/acro.jpg" width="528" height="1248" alt="Каэл в прыжке вниз головой в ночном переулке, с клинком в руке" loading="lazy">
+        <figcaption>Переулок, ночь. Кто-то явно пожалел, что погнался.</figcaption>
+      </figure>
+    </div>
+
+    <div class="habit" style="margin-bottom:0">
+      <h3>Он подкалывает брата</h3>
+      <p>Касель встаёт ни свет ни заря и тренируется, Каэл встаёт к обеду и комментирует. Но если присмотреться, видно: он не выпускает брата из виду ни на минуту.</p>
+      <blockquote>«Он у нас боевая машина для охоты на родительскую похвалу. Я — сопровождение».</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="razgovor">
+  <div class="wrap">
+    <div class="duo">
+      <div>
+        <h2>Если подсесть к нему</h2>
+        <p>Каэл обаятелен, разговорчив и охотно болтает с кем угодно. Отвечает честно — по крайней мере, так кажется.</p>
+      </div>
+      <figure class="art img">
+        <img src="img/closeup.jpg" width="816" height="816" alt="Крупный план: Каэл ухмыляется, в облачке надпись «Проблемы? Какие проблемы?»" loading="lazy">
+      </figure>
+    </div>
+    <div class="talk">
+      <div class="qa">
+        <div class="q">— Откуда ты?</div>
+        <p class="a">— Из места, где все очень серьёзно и очень красиво грустят. Мне не подошло.</p>
+        <p class="n">Он смеётся. Про Царство Теней говорит с иронией, как про старую скучную родню.</p>
+      </div>
+      <div class="qa">
+        <div class="q">— Касель — твой брат?</div>
+        <p class="a">— Старший. На десять минут. Он вам об этом напомнит.</p>
+        <p class="n">Они двойняшки. Похожи лицом и не похожи больше ничем.</p>
+      </div>
+      <div class="qa">
+        <div class="q">— Зачем вы в дороге?</div>
+        <p class="a">— Брат кое-кого ищет. А я присматриваю за братом, чтобы он сам не потерялся.</p>
+        <p class="n">Если спросить, кого именно ищут, Каэл быстро переводит разговор: на погоду, на ваши сапоги, на что угодно.</p>
+      </div>
+      <div class="qa">
+        <div class="q">— А что было дома?</div>
+        <p class="a">— Дома больше нет. Зато теперь есть таверна с лучшим пирогом в округе. Хотите, расскажу про пирог?</p>
+        <p class="n">Улыбка не сходит с лица. В тяжёлые разговоры он не идёт — уходит от них так же ловко, как от ударов.</p>
+      </div>
+      <div class="qa">
+        <div class="q">— Ты герой?</div>
+        <p class="a">— Упаси боги. Помогу, если надо. Но побыстрее — и дальше по своим делам.</p>
+        <p class="n">И всё же помогает. Особенно тем, кого заперли или бросили, — тут он не торгуется.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sluhi">
+  <div class="wrap">
+    <div class="duo">
+      <div>
+        <h2>Что болтают у стойки</h2>
+        <p>О Каэле в «Кружке» говорят много. Обычно — после очередного вечера, который закончился у входа, толпой недовольных и одним очень довольным шадар-кай.</p>
+      </div>
+      <figure class="art img tall">
+        <img src="img/tavern.jpg" width="672" height="1024" alt="Каэл у входа в таверну с вывеской-кружкой, широко улыбается и протягивает руку, позади хмурые посетители" loading="lazy">
+        <figcaption>«Да ладно вам, давайте обнимемся».</figcaption>
+      </figure>
+    </div>
+    <div class="rumors">
+      <figure class="rumor"><p>«Я их обоих вырастил. Один — моя гордость, второй — мой вечный повод для седины. Иногда они меняются местами».</p><cite>— Бенни, хозяин таверны</cite></figure>
+      <figure class="rumor"><p>«Ключ от кладовой пропадал ровно в те дни, когда тут гостил этот беловолосый. Совпадение, конечно».</p><cite>— кухарка</cite></figure>
+      <figure class="rumor"><p>«Про уксус лучше не спрашивайте. Бенни до сих пор морщится».</p><cite>— служанка</cite></figure>
+      <figure class="rumor"><p>«Не садитесь с ним играть. Или садитесь — но тогда не жалуйтесь».</p><cite>— картёжник за дальним столом</cite></figure>
+      <figure class="rumor"><p>«Говорят, его учила лягушка. Настоящая, грунг. И, судя по тому, как он двигается, учила хорошо».</p><cite>— заезжий наёмник</cite></figure>
+      <figure class="rumor"><p>«Он молился, чтобы они тут остались. Это он-то, который нигде не задерживается».</p><cite>— бард у камина</cite></figure>
+    </div>
+    <p class="note">Чему верить — решайте сами.</p>
+  </div>
+</section>
+
+<section class="band" id="ryadom">
+  <div class="wrap">
+    <h2>Кто рядом</h2>
+    <div class="people">
+      <div class="person">
+        <div class="ava"><img src="img/kassel.jpg" alt="Касель, брат Каэла" loading="lazy"></div>
+        <div>
+          <h3>Касель</h3>
+          <p class="who">Брат-двойняшка · персонаж Юли</p>
+          <p>Старательный, ответственный, дисциплинированный — полная противоположность. Каэл над ним смеётся, но идёт за ним куда угодно и очень хочет, чтобы брат не забывал жить.</p>
+        </div>
+      </div>
+      <div class="person">
+        <div class="ava"><img src="img/benny.jpg" alt="Бенни, полуэльф-бард с лютней" loading="lazy"></div>
+        <div>
+          <h3>Бенни</h3>
+          <p class="who">Полуэльф-бард, бывший приключенец</p>
+          <p>Хозяин «Соблазнительной Кружки». Приютил братьев, когда им некуда было идти, и вырастил как своих. Ради благодарности ему Каэл и помогает людям — хоть никогда в этом не признается.</p>
+        </div>
+      </div>
+      <div class="person trio">
+        <img class="group" src="img/trio.png" width="680" height="485" alt="Слева направо: Лин — синяя лягушка-грунг, Нев — заяц с посохом, Георгий — гусь-воин в красном плаще с мечом" loading="lazy">
+        <div>
+          <h3>Георгий, Нев и Лин</h3>
+          <p class="who">Слева направо: Лин (лягушка), Нев (заяц), Георгий (гусь) — герои, заглянувшие в таверну</p>
+          <p>Учили братьев всему, что умели. Георгий занимался с Каселем, Нев гонял обоих в спаррингах, а Лин, плут-грунг, сделала из Каэла того, кем он стал.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <figure class="art img">
+      <img src="img/young.jpg" width="1024" height="768" alt="Юный Каэл в тёмном плаще бежит прочь от горящего города в тумане" loading="lazy">
+      <figcaption>Много лет назад. Ночь, о которой он рассказывает только шутками.</figcaption>
+    </figure>
+    <p class="last">«Ну что, идём? Только не слишком быстро».</p>
+    <p><a href="#top">Наверх</a></p>
+    <small>Каэла играет Настя</small>
+  </div>
+</footer>
+
+</body>
+</html>
