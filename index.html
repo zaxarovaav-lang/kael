@@ -79,6 +79,11 @@ nav .links a:hover{opacity:1;color:var(--eye)}
 .row.t{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
 .row.t.flip{grid-template-columns:auto minmax(0,1fr)}
 .row.flip .media{order:-1}
+#remeslo .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#remeslo .traits li{padding:18px 0}
+#remeslo .row.top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+#remeslo .row.top .tx{max-width:none}
+#remeslo h2{margin-bottom:22px}
 .row .tx{display:flex;flex-direction:column;justify-content:center}
 .row h3{font-size:clamp(36px,4vw,54px);margin-bottom:16px}
 .row .tx>p{font-size:19px}
@@ -159,6 +164,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
     <div class="links">
       <a href="#vid">Внешность</a>
       <a href="#vecher">За вечер</a>
+      <a href="#remeslo">Ремесло</a>
       <a href="#razgovor">Если подсесть</a>
       <a href="#sluhi">Слухи</a>
       <a href="#ryadom">Кто рядом</a>
@@ -206,10 +212,10 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
       <article class="row rv">
         <div class="tx">
           <h3>Играет в карты</h3>
-          <p>Колода всегда при нём, и через полчаса он уже за столом с местными картёжниками. Играет азартно, проигрывает красиво, выигрывает подозрительно часто. Поймать его ещё никому не удавалось.</p>
+          <p>Колода всегда при нём — в таверне, в дороге, у костра. Через полчаса он уже играет с кем угодно, а если играть не с кем, показывает фокусы брату. Брат не впечатлён. Брат никогда не впечатлён. Играет Каэл азартно, проигрывает красиво, выигрывает подозрительно часто.</p>
           <blockquote>«Удача — это навык. Как и умение вовремя встать из-за стола».</blockquote>
         </div>
-        <figure class="media"><img src="img/hero-cards.jpg" width="1024" height="768" alt="Каэл за карточным столом в таверне" loading="lazy"></figure>
+        <figure class="media"><img src="img/campfire.jpg" width="1024" height="1024" alt="Каэл у костра подбрасывает карты, рядом хмурится Касель" loading="lazy"></figure>
       </article>
       <article class="row t flip rv">
         <div class="tx">
@@ -242,6 +248,30 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
         </div>
         <figure class="media" style="--r:528/1248"><img src="img/acro.jpg" width="528" height="1248" alt="Каэл в прыжке вниз головой в ночном переулке, с клинком" loading="lazy"></figure>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="remeslo">
+  <div class="wrap">
+    <div class="row top rv">
+      <div class="tx">
+      <h2>Чем он живёт</h2>
+      <p class="lead" style="color:var(--ink)">Каэл — городской охотник за головами. Не тот, что гоняется за чудовищами и получает мешок золота, а тот, кто за пару монет находит в городе нужного человека.</p>
+      <p class="lead">Заказы подкидывал Бенни: из-за стойки таверны видно, кто кому должен, кто сбежал от долга и кто что украл. Найти должника, вернуть пропажу, проследить, куда по ночам ходит чей-то муж, — мелкая работа, но Каэлу она нравится. Хорошо платят, не надо рано вставать, а люди и крыши интереснее любых тренировок.</p>
+      </div>
+      <figure class="media"><img src="img/zakaz.jpg" width="1024" height="768" alt="Бенни за стойкой с ухмылкой пододвигает Каэлу записку с заказом, Каэл косится на неё" loading="lazy"><figcaption class="cap" style="padding:0 4px 2px;margin:0;background:var(--bg);padding-top:10px">«Опять должник? Бенни, у меня выходной». — «У тебя всегда выходной».</figcaption></figure>
+    </div>
+    <div class="row rv" style="margin-top:clamp(32px,4vw,56px)">
+      <figure class="media"><img src="img/rooftop.jpg" width="1024" height="768" alt="Каэл сидит на краю крыши и смотрит вниз на солнечный город с замками и людной улицей" loading="lazy"></figure>
+      <div class="tx">
+        <ul class="traits" style="margin:0">
+          <li style="border-top:0;padding-top:0"><b>Слышит город.</b> Карточные партнёры, барды, служанки, уличные мальчишки — у него везде знакомые, которые шепнут, где кого искать.</li>
+          <li><b>Работает языком.</b> Сначала улыбнётся, наврёт и уговорит. Арбалет — когда слова кончились.</li>
+          <li><b>Ходит по крышам.</b> Сверху лучше видно. И никто не ждёт, что ты спрыгнешь с карниза прямо перед ним.</li>
+        </ul>
+        <blockquote>«Найти человека легко. Сложно найти того, кто заплатит, когда ты его нашёл».</blockquote>
+      </div>
     </div>
   </div>
 </section>
@@ -293,7 +323,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
         <div class="tx"><h3>Касель</h3><p class="who">Брат-двойняшка · персонаж Юли</p><p>Старательный, ответственный, дисциплинированный — полная противоположность. Каэл над ним смеётся, но идёт за ним куда угодно и очень хочет, чтобы брат не забывал жить.</p></div>
       </article>
       <article class="person rv">
-        <div class="ph"><img src="img/benny.jpg" alt="Бенни, полуэльф-бард с лютней" loading="lazy"></div>
+        <div class="ph"><img src="img/benny.jpg" alt="Бенни, полуэльф-бард с лютней и сединой на висках" loading="lazy" style="object-position:50% 12%"></div>
         <div class="tx"><h3>Бенни</h3><p class="who">Полуэльф-бард, хозяин таверны</p><p>Бывший приключенец. Приютил братьев, когда им некуда было идти, и вырастил как своих. Ради благодарности ему Каэл и помогает людям — хоть никогда в этом не признается.</p></div>
       </article>
       <article class="person rv">
