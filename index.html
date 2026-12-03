@@ -4,19 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Знакомьтесь — Каэл</title>
+<title>Каэл — уже знакомы?</title>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/*
-VOICE: ироничный и тёплый, но в готической рамке — как вечер в таверне
-IDEA: книга-знакомство, по которой ведёшь свечой; серебряная змея-нить тянется вдоль страницы
-PICTURE: арты во весь экран и крупными карточками, мягкий свет под курсором, искры
-COLOUR and TYPE: почти чёрная слива, серебро колец, розово-сиреневый холод глаз; Cormorant Garamond + Alegreya
-LAYOUT: заставка на весь экран, дальше разделы в 1240px: столбец текста + картинка, карточки по три
-*/
 :root{color-scheme:dark;--bg:#0d0a0f;--bg2:#141016;--card:#1a1519;--ink:#efe7ea;--mute:#b3a7ad;--line:#2e2630;--eye:#e3a6c9;--silver:#cfc9d3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -139,6 +132,14 @@ footer .text{position:relative;max-width:1240px;margin:0 auto;width:100%;padding
 footer .last{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(34px,5vw,64px);line-height:1.1;margin:0 0 12px;max-width:900px}
 footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 
+/* diary link */
+.diary{display:inline-flex;align-items:center;gap:16px;margin:0 0 26px;padding:12px 22px 12px 12px;text-decoration:none;color:var(--ink);background:rgba(26,21,25,.75);backdrop-filter:blur(4px);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.diary:hover{border-color:var(--eye);transform:translateY(-2px)}
+.diary .bk{flex:none;width:46px;height:60px;border-radius:2px 7px 7px 2px;background:radial-gradient(120% 80% at 30% 20%,#4a2a45,#1c0f1b);box-shadow:inset 4px 0 6px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.5);position:relative}
+.diary .bk::after{content:"";position:absolute;right:-4px;top:24px;width:18px;height:10px;background:#2b1729;border:1px solid var(--silver);border-radius:2px}
+.diary b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1.1}
+.diary i{color:var(--eye);font-size:16px}
+
 /* candle light & sparks & thread */
 #glow{position:fixed;inset:0;pointer-events:none;z-index:15;background:radial-gradient(260px circle at var(--x,-500px) var(--y,-500px),rgba(255,214,236,.13),rgba(227,166,201,.05) 45%,transparent 70%);mix-blend-mode:screen;transition:opacity .4s}
 #sparks{position:fixed;inset:0;pointer-events:none;z-index:16;width:100%;height:100%}
@@ -168,6 +169,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
       <a href="#razgovor">Если подсесть</a>
       <a href="#sluhi">Слухи</a>
       <a href="#ryadom">Кто рядом</a>
+      <a href="zapiski/">Записки</a>
     </div>
   </div>
 </nav>
@@ -176,8 +178,9 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
   <div class="bg"><img src="img/hero-cards.jpg" width="1024" height="768" alt="Каэл развалился в кресле за карточным столом в полутёмной таверне, с кубком в руке"></div>
   <div class="text">
     <p class="where">«Соблазнительная Кружка», поздний вечер</p>
-    <h1><span>Знакомьтесь</span><span>— Каэл</span></h1>
-    <p class="hello">Ребята, я собрала эту страницу, чтобы вы заранее присмотрелись к моему персонажу. Никаких спойлеров — только то, что ваши герои увидят за первый вечер в таверне. <b>— Настя</b></p>
+    <h1><span>Каэл.</span><span>Уже знакомы? Тогда к делу!</span></h1>
+    <p class="hello">Ребята, после каждой игры Каэл записывает, что случилось, что он думает о ваших героях и кто ему должен. Читайте записки. Любоваться — чуть ниже 😏</p>
+    <a class="diary" style="margin:26px 0 0" href="zapiski/"><span class="bk" aria-hidden="true"></span><span><b>Записки с дороги</b><i>Что было, кто с нами и кто мне должен.</i></span></a>
   </div>
 </header>
 
@@ -347,15 +350,9 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
 {
   const nav=document.getElementById('nav');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // nav background after hero
   const onScroll=()=>{nav.classList.toggle('solid',scrollY>60);drawThread()};
-
-  // reveal on scroll
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*0.12)+'s';io.observe(el)});
-
-  // serpent thread
   const svg=document.getElementById('thread'),path=document.getElementById('tpath'),head=document.getElementById('thead');
   let plen=0;
   const buildThread=()=>{
@@ -373,8 +370,6 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
   }
   const ro=new ResizeObserver(buildThread);ro.observe(svg);
   addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  // candle glow + sparks
   const glow=document.getElementById('glow'),cv=document.getElementById('sparks'),ctx=cv.getContext('2d');
   const fine=matchMedia('(hover: hover)').matches;
   let parts=[],run=false,dpr=1;
