@@ -129,7 +129,7 @@ details .more{margin:0 0 12px;padding:10px 14px;background:rgba(255,255,255,.35)
 .esel{display:none;position:relative}
 .esel select{appearance:none;-webkit-appearance:none;border:0;min-height:44px;padding:8px 34px 12px 14px;background:#7c2f58;color:#f6eef2;font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:600;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
 .esel::after{content:"▾";position:absolute;right:12px;top:9px;color:#f6eef2;pointer-events:none}
-@media(max-width:759px){.entries{display:none}.esel{display:block}}
+@media(max-width:759px){.entries{display:none}.esel{display:block}.rmain{display:none}}
 .prev{background:rgba(255,255,255,.35);border-left:2px solid var(--note);padding:10px 14px;margin:0 0 18px;font-size:16px}
 .prev b{font-family:"Cormorant Garamond",serif;font-size:19px;color:#3b1f35;display:block}
 .lead{font-size:18px}
@@ -175,6 +175,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
     <a class="back" href="../">← к Каэлу</a>
     <nav class="ribbons" aria-label="Закладки">
       <div class="esel"><label class="sr" for="entrySel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Запись</label><select id="entrySel"><option value="zapis2">Запись II</option><option value="zapis">Запись I</option></select></div>
+      <button class="r1 rmain" id="rmain">Записи</button>
       <button class="r2" data-go="sputniki">Спутники</button>
       <button class="r3" data-go="znaem">Знаем / не знаем</button>
       <button class="r4" data-go="dela">Дела и находки</button>
@@ -497,9 +498,11 @@ function setCur(i){
   prev.disabled=i<=0;next.disabled=i+pv>=list.length;
   ribbons.forEach(r=>{const k=ids.indexOf(r.dataset.go);r.setAttribute('aria-current',String(k>=i&&k<last))});
   const en=ids.slice(i,last).find(x=>x.startsWith('zapis'));if(en)sel.value=en;
+  rmain.setAttribute('aria-current',String(!!en));
   try{history.replaceState(null,'','#'+ids[i])}catch(_){}
 }
 ribbons.forEach(r=>r.addEventListener('click',()=>go(ids.indexOf(r.dataset.go))));
+const rmain=document.getElementById('rmain');rmain.addEventListener('click',()=>go(LATEST));
 sel.addEventListener('change',()=>go(ids.indexOf(sel.value)));
 prev.addEventListener('click',()=>go(cur-perView()));
 next.addEventListener('click',()=>go(cur+perView()));
