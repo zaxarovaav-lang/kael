@@ -144,6 +144,14 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
 .diary .bk::after{content:"";position:absolute;right:-4px;top:24px;width:18px;height:10px;background:#2b1729;border:1px solid var(--silver);border-radius:2px}
 .diary b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;line-height:1.1}
 .diary i{color:var(--eye);font-size:16px}
+.diary.tav .bk{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2f5a3c,#0f2016)}
+.diary.tav .bk::after{display:none}
+.diary.tav .bk svg{position:absolute;inset:0;width:100%;height:100%}
+.diary.tav i{color:#e0b56a}
+.diary.tav:hover{border-color:#e0b56a}
+.hero-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.hero-links .diary{margin:0}
+.tavlink{display:inline-block;margin-top:14px;color:#e0b56a;font-size:17px}
 
 /* candle light & sparks & thread */
 #glow{position:fixed;inset:0;pointer-events:none;z-index:15;background:radial-gradient(260px circle at var(--x,-500px) var(--y,-500px),rgba(255,214,236,.13),rgba(227,166,201,.05) 45%,transparent 70%);mix-blend-mode:screen;transition:opacity .4s}
@@ -175,6 +183,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
       <a href="#sluhi">Слухи</a>
       <a href="#ryadom">Кто рядом</a>
       <a href="zapiski/">Записки</a>
+      <a href="taverna/">Таверна</a>
     </div>
   </div>
 </nav>
@@ -185,7 +194,10 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
     <p class="where">«Соблазнительная Кружка», поздний вечер</p>
     <h1><span>Каэл.</span><span>Уже знакомы? Тогда к делу!</span></h1>
     <p class="hello">Ребята, после каждой игры Каэл записывает, что случилось, что он думает о ваших героях и кто ему должен. Читайте записки. Любоваться — чуть ниже.</p>
-    <a class="diary" style="margin:26px 0 0" href="zapiski/"><span class="bk" aria-hidden="true"></span><span><b>Записки с дороги</b><i>Что было, кто с нами и кто мне должен.</i></span></a>
+    <div class="hero-links">
+      <a class="diary" href="zapiski/"><span class="bk" aria-hidden="true"></span><span><b>Записки с дороги</b><i>Что было, кто с нами и кто мне должен.</i></span></a>
+      <a class="diary tav" href="taverna/"><span class="bk" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M15 17 h17 v18 a4 4 0 0 1 -4 4 h-9 a4 4 0 0 1 -4 -4z" fill="none" stroke="#e0b56a" stroke-width="2"/><path d="M32 21 h4 a4 4 0 0 1 4 4 v3 a4 4 0 0 1 -4 4 h-4" fill="none" stroke="#e0b56a" stroke-width="2"/><path d="M14 17 q2 -6 8 -4 q3 -4 7 -1 q5 -1 4 5" fill="#efe9da" opacity=".85"/></svg></span><span><b>Жизнь в таверне</b><i>Бенни, уксус и ключ от кладовой.</i></span></a>
+    </div>
   </div>
 </header>
 
@@ -332,7 +344,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
       </article>
       <article class="person rv">
         <div class="ph"><img src="img/benny.jpg" alt="Бенни, полуэльф-бард с лютней и сединой на висках" loading="lazy" style="object-position:50% 12%"></div>
-        <div class="tx"><h3>Бенни</h3><p class="who">Полуэльф-бард, хозяин таверны</p><p>Бывший приключенец. Приютил братьев, когда им некуда было идти, и вырастил как своих. Ради благодарности ему Каэл и помогает людям — хоть никогда в этом не признается.</p></div>
+        <div class="tx"><h3>Бенни</h3><p class="who">Полуэльф-бард, хозяин таверны</p><p>Бывший приключенец. Приютил братьев, когда им некуда было идти, и вырастил как своих. Ради благодарности ему Каэл и помогает людям — хоть никогда в этом не признается.</p><a class="tavlink" href="taverna/">Как мы жили у Бенни →</a></div>
       </article>
       <article class="person rv">
         <div class="ph trio"><img src="img/trio.png" alt="Слева направо: Лин — синяя лягушка-грунг, Нев — заяц с посохом, Георгий — гусь-воин в красном плаще" loading="lazy"></div>
