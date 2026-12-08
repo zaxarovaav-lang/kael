@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Нев — «Соблазнительная Кружка»</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="nev">
+<div id="glow" aria-hidden="true"></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<svg id="vine" aria-hidden="true" preserveAspectRatio="none"><path id="vpath" fill="none" stroke="#86ad74" stroke-width="1.6" stroke-linecap="round"/><g id="vhead"><path d="M0 0 C 6 -4, 8 -12, 0 -18 C -8 -12, -6 -4, 0 0Z" fill="#86ad74"/><path d="M0 -2 L0 -15" stroke="#0b130e" stroke-width=".8"/></g></svg>
+<nav id="nav" aria-label="Навигация">
+  <div class="bar">
+    <a class="home" href="index.html">«Соблазнительная Кружка»</a>
+    <div class="links">
+      <a class="opt" href="../">← <span style="color:var(--kael)">Каэл</span></a>
+      <a href="index.html#gosti">Трое гостей</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phead">
+  <div class="wrap">
+    <div class="rv">
+      <p class="where">«Соблазнительная Кружка» · второй этаж</p>
+      <h1>Нев</h1>
+      <p class="role">заяц · монах · учитель равновесия</p>
+      <p class="quote">«Мир не будет ждать, пока ты встанешь удобно».</p>
+    </div>
+    <div class="fig photo"><img src="img/nev-art.jpg" alt="Нев"></div>
+  </div>
+</header>
+<main>
+  <div class="lock" id="lock" hidden>
+    <svg class="key" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="32" r="12" fill="none" stroke="#e0b56a" stroke-width="2.5"/><path d="M34 32 H58 M50 32 v8 M56 32 v6" stroke="#e0b56a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    <h2>Дверь заперта</h2>
+    <p>Эту историю Каэл рассказывает только своим. Если он дал вам ключ — вводите.</p>
+    <form id="lockform" autocomplete="off">
+      <label for="pass" style="position:absolute;left:-9999px">Ключ</label>
+      <input id="pass" type="password" placeholder="Ключ от двери" required>
+      <button class="btn" type="submit">Открыть</button>
+    </form>
+    <p class="err" id="err" role="status" aria-live="polite"></p>
+    <p><a href="index.html#gosti">← Назад в таверну</a></p>
+  </div>
+  <div id="content" hidden></div>
+</main>
+<script type="application/json" id="sealed">[{"salt": "1isuNoCg9dn/DPyoQ2HEaQ==", "iv": "Y0m6S96OrAGb5Xp1", "iter": 150000, "data": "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"}]</script>
+<footer>«Соблазнительная Кружка», Эльфодрево · <a href="../">Знакомьтесь — Каэл</a> · Каэла играет Настя</footer>
+<script src="site.js"></script>
+</body>
+</html>
