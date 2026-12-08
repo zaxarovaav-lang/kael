@@ -245,3 +245,6 @@ nav .home{text-shadow:0 2px 10px rgba(0,0,0,.8)}
  .tchap.flip .thead{order:0}
  .tbody{max-width:none;padding-top:0}
 }
+
+.lock input.secret{-webkit-text-security:disc;text-security:disc;letter-spacing:.08em}
+.lock input.secret::placeholder{letter-spacing:0}
