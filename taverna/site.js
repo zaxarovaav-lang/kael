@@ -95,7 +95,7 @@
     const open = html => {
       content.innerHTML = html; content.hidden = false; lock.hidden = true;
       store.set('kael-taverna-read-'+page, '1');
-      watch(content); buildVine();
+      watch(content); buildVine(); bindZoom(content);
     };
     const saved = getKeys();
     if (saved.length) tryAll(blobs, saved).then(open).catch(() => { lock.hidden = false; });
@@ -108,7 +108,8 @@
   }
 
   // click art to view fullscreen
-  document.querySelectorAll('.phead .fig.photo img, .wideimg img, .floatr img, .cfig img').forEach(img => {
+  function bindZoom(root){ root.querySelectorAll('.phead .fig.photo img, .wideimg img, .floatr img, .cfig img').forEach(img => {
+    if (img.dataset.zoom) return; img.dataset.zoom = '1';
     img.style.cursor = 'zoom-in';
     img.addEventListener('click', () => {
       const z = document.createElement('div'); z.className = 'zoom'; z.tabIndex = -1;
@@ -118,7 +119,8 @@
       z.addEventListener('click', close); addEventListener('keydown', esc);
       document.body.appendChild(z); z.focus();
     });
-  });
+  }); }
+  bindZoom(document);
 
   // tavern page: door states and the finale card
   const doors = document.querySelectorAll('.door[data-page]');
