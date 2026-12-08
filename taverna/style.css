@@ -206,3 +206,13 @@ footer a{color:var(--mute)}
 .phead .fig.photo{justify-content:flex-start}
 .phead .wrap{grid-template-columns:minmax(240px,380px) minmax(0,max-content);justify-content:center}
 @media(max-width:760px){.phead .wrap{grid-template-columns:minmax(0,1fr)}}
+/* tavern hero v2 */
+.hero{min-height:min(100svh,calc(68vw * .75 + 40px))}
+.hero .bg{inset:0 0 0 28%}
+@media(max-width:760px){
+  .hero{min-height:0;display:block}
+  .hero .bg{position:relative;inset:auto;overflow:hidden}
+  .hero .bg img{position:static;width:auto;height:64svh;max-width:none;object-fit:initial;margin-left:calc(100% - 64svh * 1.3333 * .86);-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 14%);mask-image:linear-gradient(0deg,transparent 0,#000 14%)}
+  .hero .bg::after{display:none}
+  .hero .text{padding:0 20px 40px;margin-top:-30px}
+}
