@@ -46,7 +46,7 @@ nav .links a:hover{opacity:1;color:var(--gold)}
 @media(max-width:760px){
   .hero{min-height:100svh}
   .hero .bg{inset:0}
-  .hero .bg img{position:static;height:100%;object-fit:cover;object-position:35% 30%;-webkit-mask-image:none;mask-image:none}
+  .hero .bg img{position:static;height:100%;object-fit:cover;object-position:80% 30%;-webkit-mask-image:none;mask-image:none}
   .hero .bg::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(11,23,16,.6) 48%,rgba(11,23,16,.15) 78%)}
 }
 
