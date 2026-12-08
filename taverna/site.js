@@ -108,7 +108,7 @@
   }
 
   // click art to view fullscreen
-  document.querySelectorAll('.phead .fig.photo img, .wideimg img, .floatr img').forEach(img => {
+  document.querySelectorAll('.phead .fig.photo img, .wideimg img, .floatr img, .cfig img').forEach(img => {
     img.style.cursor = 'zoom-in';
     img.addEventListener('click', () => {
       const z = document.createElement('div'); z.className = 'zoom'; z.tabIndex = -1;

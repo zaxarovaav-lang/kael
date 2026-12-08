@@ -224,3 +224,24 @@ nav .links a.back{color:var(--kael);opacity:1}
 nav .links a.back{background:rgba(11,23,16,.75);border:1px solid rgba(211,155,195,.5);border-radius:22px;padding:6px 14px;min-height:36px;margin-left:6px;backdrop-filter:blur(4px)}
 nav .home{text-shadow:0 2px 10px rgba(0,0,0,.8)}
 @media(max-width:600px){nav .links{flex-wrap:nowrap;align-items:center}nav .links a:not(.back){display:none}nav .bar{align-items:center}nav .links a.back{margin-left:8px;white-space:nowrap}}
+
+/* two-column chapters on wide screens */
+.tchap{padding:clamp(56px,8vw,120px) 0 0}
+.tchap:nth-of-type(even){background:linear-gradient(180deg,transparent,var(--bg2) 18%,var(--bg2) 82%,transparent)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,5vw,96px);align-items:start}
+.tchap.flip .thead{order:2}
+.thead{position:sticky;top:96px}
+.thead h2{font-size:clamp(40px,4.6vw,68px);margin-bottom:26px}
+.cfig{margin:0}
+.cfig img{width:100%;height:auto;box-shadow:0 30px 80px rgba(0,0,0,.55);cursor:zoom-in}
+.cfig .cap{text-align:left}
+.tbody{max-width:640px;padding-top:clamp(0px,3vw,48px)}
+.tbody>p:first-of-type::first-letter{font-family:"Cormorant Garamond",serif;float:left;font-size:4.1em;line-height:.8;padding:.08em .1em 0 0;color:var(--gold)}
+.tbody b{color:var(--gold);font-weight:500}
+.tchap.noimg .tgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:900px){
+ .tgrid,.tchap.noimg .tgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .thead{position:static}
+ .tchap.flip .thead{order:0}
+ .tbody{max-width:none;padding-top:0}
+}
