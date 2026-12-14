@@ -45,7 +45,7 @@ body:not(.open) .book{display:none}
 .ribbons{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .ribbons button{border:0;min-height:44px;padding:8px 14px 14px;color:#f6eef2;font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:600;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);opacity:.75;transition:opacity .2s,transform .2s}
 .ribbons button[aria-current=true]{opacity:1;transform:translateY(4px)}
-.r1{background:#7c2f58}.r2{background:#4f3a6e}.r3{background:#2f5260}.r4{background:#6b4a2a}.r5{background:#5a2f2f}
+.r1{background:#7c2f58}.r2{background:#4f3a6e}.r3{background:#2f5260}.r4{background:#6b4a2a}.r5{background:#5a2f2f}.r6{background:#3d5a3e}
 .pages{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .pages::-webkit-scrollbar{display:none}
 @media(min-width:1000px){.pages{grid-auto-columns:50%}.page:nth-child(odd){box-shadow:inset -18px 0 24px -18px rgba(60,35,30,.45)}.page:nth-child(even){box-shadow:inset 18px 0 24px -18px rgba(60,35,30,.45)}}
@@ -137,6 +137,8 @@ details .more{margin:0 0 12px;padding:10px 14px;background:rgba(255,255,255,.35)
 .page h3.ch{font-size:23px;margin:22px 0 6px}
 .page h3.ch::before{content:"❧ ";color:var(--note);font-size:.8em}
 .gn{margin:.4em 0 0!important}
+.npc-h{margin:22px 0 4px;font-size:22px;color:var(--note)}
+.npc{margin:0}.npc dt{font-weight:700;margin-top:10px}.npc dt i{font-weight:400;color:var(--mute)}.npc dd{margin:2px 0 0}.npc .dead{color:#7a2a2a;font-weight:400}
 .gn b{font-family:"Cormorant Garamond",serif;color:var(--note)}
 .who details .more{margin-top:6px}
 .know .row-h{grid-column:1/-1;font-family:"Caveat",cursive;font-size:24px;color:var(--note);padding:18px 0 2px}
@@ -177,6 +179,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
       <div class="esel"><label class="sr" for="entrySel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Запись</label><select id="entrySel"><option value="zapis3">Запись III</option><option value="zapis2">Запись II</option><option value="zapis">Запись I</option></select></div>
       <button class="r1 rmain" id="rmain">Записи</button>
       <button class="r2" data-go="sputniki">Спутники</button>
+      <button class="r6" data-go="lyudi">Кто есть кто</button>
       <button class="r3" data-go="znaem">Знаем / не знаем</button>
       <button class="r4" data-go="dela">Дела и находки</button>
       <button class="r5" data-go="vkleiki">Вклейки</button>
@@ -420,11 +423,66 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
       <span class="pno">4</span>
     </section>
 
+    <section class="page" id="lyudi" aria-label="Кто есть кто">
+      <div class="grid">
+        <div>
+          <h2>Кто есть кто</h2>
+          <p class="where">Все, кого встретили. Чтобы не путать Колянычей.</p>
+          <h3 class="npc-h">Баровия, деревня</h3>
+          <dl class="npc">
+            <dt>Исмарк Колянович <i>сын бургомистра, теперь сам бургомистр</i></dt><dd>Высокий блондин с двумя клинками, держит оборону деревни. Для своих — Коляныч.</dd>
+            <dt>Колян Индирович <span class="dead" title="мёртв">†</span> <i>бургомистр Баровии</i></dt><dd>Отец Исмарка, приёмный отец Ирины. Убит в собственном доме.</dd>
+            <dt>Ирина <i>приёмная дочь бургомистра</i></dt><dd>Рыжая, рапира, стальной нагрудник. Толпа хотела отдать её вампиру. Укушена, но жива. Обещал научить её стрелять.</dd>
+            <dt>Кантимир Билдрат <span class="dead" title="мёртв">†</span> <i>единственный торговец</i></dt><dd>Ворчун, Исмарка не выносил. Погиб на восточной баррикаде.</dd>
+            <dt>Первимпл, он же Пончик <i>помощник Билдрата</i></dt><dd>Очень крупный и простодушный. Звал Билдрата «дядей».</dd>
+            <dt>Отец Донович <i>священник</i></dt><dd>Заперся в разгромленной церкви и молится Владыке, который «их покинул». Его сын — Дору.</dd>
+            <dt>Мэри</dt><dd>Ищет пропавшую Гертруду.</dd>
+            <dt>Гертруда</dt><dd>Уехала одна в Валлаки. Говорят, невеста Дору.</dd>
+            <dt>Алёнка <i>женщина в белой бандане</i></dt><dd>Потеряла мужа и детей. Подбивала толпу отдать Ирину Страду.</dd>
+            <dt>Маринка Ефановна <i>старушка</i></dt><dd>Плясала под лиру Тимьян. Пить надо меньше.</dd>
+            <dt>Ворон <i>синие кончики перьев</i></dt><dd>Говорит, умный и заносчивый. Арадию не любит.</dd>
+          </dl>
+          <h3 class="npc-h">Кого упоминали</h3>
+          <dl class="npc">
+            <dt>Страд фон Зарович <i>вампир, граф Баровии</i></dt><dd>Хозяин долины и замка Равенлофт. Сто лет спал, недавно проснулся.</dd>
+            <dt>Рахадин <i>слуга Страда, сумеречный эльф</i></dt><dd>Дал деревне девяносто дней. Зачитал ей приговор.</dd>
+            <dt>Дору <i>сын отца Доновича, друг Исмарка</i></dt><dd>Повёл молодёжь на замок. Никто не вернулся.</dd>
+            <dt>Эшер <i>бард, друг Исмарка и Дору</i></dt><dd>Поднимал людей песнями. Ушёл с Дору.</dd>
+            <dt>Аланик Рей <i>учёный</i></dt><dd>Разбирался в ритуалах. Ушёл к замку, не вернулся.</dd>
+            <dt>Марта и Драгомир <span class="dead" title="мёртв">†</span> <i>сестра Билдрата и её муж</i></dt><dd>Послушали Исмарка, остались. Погибли первыми.</dd>
+            <dt>Исмарк Великий <i>прадед Исмарка</i></dt><dd>Статуя на площади. Вместе с паладином Лугданой чистил вампирские гнёзда, пока Страд спал.</dd>
+          </dl>
+          <h3 class="npc-h">Без имени</h3>
+          <dl class="npc">
+            <dt>Высокий худой человек с красными глазами</dt><dd>Бургомистр сам пригласил его в дом. Ирине сказал: «Мы ещё встретимся». Похож на статую из дома Дурстов.</dd>
+            <dt>Лучник в доспехе <span class="dead" title="мёртв">†</span> <i>умертвие</i></dt><dd>Стрелял из тумана, служил Оркусу. Получил мой болт в лицо.</dd>
+          </dl>
+          <h3 class="npc-h">Дом Дурстов</h3>
+          <dl class="npc">
+            <dt>Густав Дурст <span class="dead" title="мёртв">†</span> <i>хозяин дома</i></dt><dd>Роман с горничной, дети заперты. Похоронен в саду. Я плюнул.</dd>
+            <dt>Элизабет Дурст <i>хозяйка дома</i></dt><dd>Настоящее чудовище этого дома. Её не хоронили.</dd>
+            <dt>Клара <span class="dead" title="мёртв">†</span> <i>горничная</i></dt><dd>«Ты мой свет». Похоронена в саду.</dd>
+            <dt>Роза и Торн <span class="dead" title="мёртв">†</span> <i>дети Дурстов</i></dt><dd>Ехали в Филиппе и Тимьян. Похоронены, упокоились.</dd>
+            <dt>Уолтер <span class="dead" title="мёртв">†</span> <i>младенец Дурстов</i></dt><dd>Из него сделали чудовище. Упокоен.</dd>
+          </dl>
+          <h3 class="npc-h">Даггерфорд</h3>
+          <dl class="npc">
+            <dt>Повар «Уздечки кошмара» <i>пьяный</i></dt><dd>Взял с меня 2 золотых за ужин, которого я так и не съел.</dd>
+          </dl>
+        </div>
+        <aside class="margin hand" aria-label="Заметки на полях">
+          <p>† — значит, уже не спросишь.</p>
+          <p>Список длинный. Будет длиннее.</p>
+        </aside>
+      </div>
+      <span class="pno">5</span>
+    </section>
+
     <section class="page" id="znaem" aria-label="Что знаем и чего не знаем">
       <h2>Что знаем / чего не знаем</h2>
       <p class="where">Как найдём ответ — вычеркну, а ответ запишу слева.</p>
       <div class="know" id="know"></div>
-      <span class="pno">5</span>
+      <span class="pno">6</span>
     </section>
 
     <section class="page" id="dela" aria-label="Дела и находки">
@@ -486,7 +544,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
           </div>
         </div>
       </div>
-      <span class="pno">6</span>
+      <span class="pno">7</span>
     </section>
 
     <section class="page" id="vkleiki" aria-label="Вклейки">
@@ -523,7 +581,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
         <p>Покои (quarters) и святилище (shrine) соединены между собой, и оба ведут к алтарю (altar).</p>
         <p class="hand">Записка «ты мой свет» — где-то у наших. Найду и вклею.</p>
       </div>
-      <span class="pno">7</span>
+      <span class="pno">8</span>
     </section>
 
   </div>
