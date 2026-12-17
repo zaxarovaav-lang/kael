@@ -150,6 +150,12 @@ details .more{margin:0 0 12px;padding:10px 14px;background:rgba(255,255,255,.35)
 #dela .grid{grid-template-columns:minmax(0,1fr)}
 .margin p{overflow-wrap:break-word}
 .found h3{margin:10px 0 0}
+.letter{position:relative;margin:10px 4px 22px;padding:26px 30px 30px;background:linear-gradient(135deg,#f3e6c8,#e8d4aa 60%,#dcc497);color:#3a2717;font-family:"Caveat",cursive;font-size:22px;line-height:1.3;box-shadow:0 10px 24px rgba(60,35,20,.3),inset 0 0 40px rgba(120,80,30,.25);transform:rotate(-.8deg);border-radius:2px}
+.letter p{font-size:22px!important;margin:0 0 .5em;text-align:left}
+.letter .l-to{font-size:20px!important;opacity:.8}
+.letter .l-sign{margin-top:.8em;text-align:right}
+.letter .l-sign span{font-size:28px;font-weight:700}
+.letter .seal{position:absolute;left:24px;bottom:18px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b0323a,#7a1a22 70%);color:#f1c6b5;font:700 26px/54px "Cormorant Garamond",serif;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 0 0 4px rgba(0,0,0,.15);transform:rotate(-12deg)}
 .clip.map{margin:10px 0 18px}.clip.map img{width:100%;height:auto;aspect-ratio:auto}
 .clips-h{font-family:"Cormorant Garamond",serif;font-size:26px;color:#3b1f35;margin:22px 0 4px}
 @media(max-width:600px){.know .row-h{grid-column:auto}}
@@ -401,7 +407,13 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
         <h3>Приговор, который зачитал посланник Страда</h3>
         <p>«Прошло восемьдесят семь дней с тех пор, как этот народ поднял незаконное восстание против Страда фон Заровича, графа Баровии, главы замка Равенлофт и защитника гор Балинок. За этот акт измены это поселение было справедливо наказано, чтобы его жители могли познать тяжесть своего неповиновения. На глазах у мёртвых и проклятых эта цена была взята кровью — как простой, так и благородной. Пусть будет известно, что в этот день милость Страда фон Заровича вновь простирается на тех, кто возвращается в свои владения и поля, а те, кто продолжает пребывать в своём безумии, будут унесены ветром, как мякина».</p>
         <h3>Рекомендательное письмо бургомистра</h3>
-        <p>«Для предъявления по месту требования. Я смиренно прошу вас оказать отправителю этого письма посильную помощь. Доверьтесь их намерениям, помогите им в их начинаниях и предложите убежище и совет, если сможете. Пожалуйста, окажите им всю ту любезность, которую вы оказали бы моему другу. С глубочайшим уважением, Колян Индирович, бургомистр Баровии».</p>
+        <div class="letter" role="img" aria-label="Рекомендательное письмо бургомистра Баровии">
+          <p class="l-to">Для предъявления по месту требования.</p>
+          <p>Я смиренно прошу вас оказать отправителю этого письма посильную помощь. Доверьтесь их намерениям, помогите им в их начинаниях и предложите убежище и совет, если сможете.</p>
+          <p>Пожалуйста, окажите им всю ту любезность, которую вы оказали бы моему другу.</p>
+          <p class="l-sign">С глубочайшим уважением,<br><span>Колян Индирович</span><br>бургомистр Баровии</p>
+          <span class="seal" aria-hidden="true">Б</span>
+        </div>
         <h3>Что сказали Ирине</h3>
         <p>«Мы ещё встретимся».</p>
       </div>
