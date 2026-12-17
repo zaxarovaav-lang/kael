@@ -150,6 +150,7 @@ details .more{margin:0 0 12px;padding:10px 14px;background:rgba(255,255,255,.35)
 #dela .grid{grid-template-columns:minmax(0,1fr)}
 .margin p{overflow-wrap:break-word}
 .found h3{margin:10px 0 0}
+.clip.map{margin:10px 0 18px}.clip.map img{width:100%;height:auto;aspect-ratio:auto}
 .clips-h{font-family:"Cormorant Garamond",serif;font-size:26px;color:#3b1f35;margin:22px 0 4px}
 @media(max-width:600px){.know .row-h{grid-column:auto}}
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,900px)}
@@ -395,6 +396,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
       <h2>Вклейки</h2>
       <p class="where">Всё, что нашли на бумаге. Нажми, чтобы рассмотреть.</p>
       <h3 class="clips-h">Игра 3</h3>
+      <figure class="clip map"><button data-src="img/map-barovia.jpg" data-t="Карта долины" data-c="Перерисовал как смог. Мы — в деревне справа, у реки. Замок — на скале выше и левее. Валлаки — у большого озера наверху: туда уехала Гертруда." aria-label="Рассмотреть: Карта долины"><img src="img/map-barovia.jpg" alt="Карта долины Баровии" loading="lazy"></button><figcaption><b>Карта долины</b>Перерисовал как смог. Мы — в деревне справа, у реки. Замок — на скале выше и левее. Валлаки — у большого озера наверху: туда уехала Гертруда.</figcaption></figure>
       <div class="trans" style="margin-top:4px">
         <h3>Приговор, который зачитал посланник Страда</h3>
         <p>«Прошло восемьдесят семь дней с тех пор, как этот народ поднял незаконное восстание против Страда фон Заровича, графа Баровии, главы замка Равенлофт и защитника гор Балинок. За этот акт измены это поселение было справедливо наказано, чтобы его жители могли познать тяжесть своего неповиновения. На глазах у мёртвых и проклятых эта цена была взята кровью — как простой, так и благородной. Пусть будет известно, что в этот день милость Страда фон Заровича вновь простирается на тех, кто возвращается в свои владения и поля, а те, кто продолжает пребывать в своём безумии, будут унесены ветром, как мякина».</p>
@@ -402,7 +404,6 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
         <p>«Для предъявления по месту требования. Я смиренно прошу вас оказать отправителю этого письма посильную помощь. Доверьтесь их намерениям, помогите им в их начинаниях и предложите убежище и совет, если сможете. Пожалуйста, окажите им всю ту любезность, которую вы оказали бы моему другу. С глубочайшим уважением, Колян Индирович, бургомистр Баровии».</p>
         <h3>Что сказали Ирине</h3>
         <p>«Мы ещё встретимся».</p>
-        <p class="hand">Карту долины вклею, когда перерисую.</p>
       </div>
       <h3 class="clips-h">Игра 2</h3>
       <div class="trans" style="margin-top:4px">
@@ -644,6 +645,7 @@ document.getElementById('clips').innerHTML=clips.map(([s,t,c],i)=>`<figure class
 
 const dlg=document.getElementById('dlg'),dimg=document.getElementById('dlgimg'),dcap=document.getElementById('dlgcap');
 document.getElementById('clips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const c=clips[+b.dataset.i];dimg.src=c[0];dimg.alt=c[1];dcap.textContent=c[1]+' — '+c[2];try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+document.querySelectorAll('button[data-src]').forEach(b=>b.addEventListener('click',()=>{dimg.src=b.dataset.src;dimg.alt=b.dataset.t;dcap.textContent=b.dataset.t+' — '+b.dataset.c;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}));
 document.getElementById('dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
