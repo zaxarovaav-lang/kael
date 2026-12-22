@@ -50,7 +50,7 @@ header .sub{font-family:"Cormorant Garamond",serif;font-size:20px;color:#b9a6b6;
 .hero img{display:block;width:100%;height:auto;filter:brightness(.82) saturate(.95);
  --v:linear-gradient(to bottom,transparent,#000 9%,#000 70%,transparent);--h:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);
  -webkit-mask-image:var(--v),var(--h);-webkit-mask-composite:source-in;mask-image:var(--v),var(--h);mask-composite:intersect}
-@media(min-width:900px){.hero{margin-left:-40px;margin-right:-40px}}
+@media(min-width:900px){.hero{width:min(96vw,1088px);margin-left:50%;margin-right:0;transform:translateX(-50%)}}
 #hello{position:relative;max-width:540px;margin:22px auto 4px;padding:16px 22px 12px;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(21px,4vw,25px);line-height:1.3;color:#ece3ee;background:rgba(43,24,40,.35);border-top:1px solid rgba(207,201,211,.18);border-bottom:1px solid rgba(207,201,211,.18);animation:deal .6s both}
 #hello::before{content:"— Каэл —";display:block;margin-bottom:4px;font:500 12px/1.6 "Alegreya",serif;font-style:normal;letter-spacing:.25em;text-transform:uppercase;color:#a48f9f}
 /* table */
