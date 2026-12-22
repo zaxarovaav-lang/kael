@@ -150,6 +150,8 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
 .diary.tav .bk svg{position:absolute;inset:0;width:100%;height:100%}
 .diary.tav i{color:#e0b56a}
 .diary.tav:hover{border-color:#e0b56a}
+.diary.gad .bk{width:42px;height:58px;border-radius:5px;background:repeating-linear-gradient(45deg,rgba(207,201,211,.09) 0 2px,transparent 2px 8px),repeating-linear-gradient(-45deg,rgba(207,201,211,.09) 0 2px,transparent 2px 8px),linear-gradient(#3a1f36,#1b0e1a);border:1px solid #8d7a8c;transform:rotate(-6deg)}
+.diary.gad .bk::after{content:"☾";right:auto;top:0;left:0;width:100%;height:100%;display:grid;place-items:center;background:none;border:0;color:var(--eye);font-size:18px}
 .hero-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 .hero-links .diary{margin:0}
 .tavlink{display:inline-block;margin-top:14px;color:#e0b56a;font-size:17px}
@@ -185,6 +187,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
       <a href="#ryadom">Кто рядом</a>
       <a href="zapiski/">Записки</a>
       <a href="taverna/">Таверна</a>
+      <a href="gadanie/">Гадание</a>
     </div>
   </div>
 </nav>
@@ -198,6 +201,7 @@ footer .small{color:var(--mute);font-size:16px;display:flex;gap:24px;flex-wrap:w
     <div class="hero-links">
       <a class="diary" href="zapiski/"><span class="bk" aria-hidden="true"></span><span><b>Записки с дороги</b><i>Что было, кто с нами и кто мне должен.</i></span></a>
       <a class="diary tav" href="taverna/"><span class="bk" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M15 17 h17 v18 a4 4 0 0 1 -4 4 h-9 a4 4 0 0 1 -4 -4z" fill="none" stroke="#e0b56a" stroke-width="2"/><path d="M32 21 h4 a4 4 0 0 1 4 4 v3 a4 4 0 0 1 -4 4 h-4" fill="none" stroke="#e0b56a" stroke-width="2"/><path d="M14 17 q2 -6 8 -4 q3 -4 7 -1 q5 -1 4 5" fill="#efe9da" opacity=".85"/></svg></span><span><b>Жизнь в таверне</b><i>Бенни, уксус и ключ от кладовой.</i></span></a>
+      <a class="diary gad" href="gadanie/"><span class="bk" aria-hidden="true"></span><span><b>Каэл гадает</b><i>Колода честно выиграна. Дар — не очень.</i></span></a>
     </div>
   </div>
 </header>
