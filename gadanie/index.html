@@ -250,7 +250,7 @@ document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('start'))
 $('who').innerHTML=PEOPLE.map((p,i)=>`<button class="back-pat" data-p="${i}">${p[0]}</button>`).join('')+'<button class="cls back-pat" data-p="x">Кто-то<br>другой</button>';
 $('cls').innerHTML=CLS.map((c,i)=>`<button class="back-pat" data-c="${i}">${c[0]}<small>${c[1]}</small></button>`).join('');
 $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.p==='x'){$('cls').classList.remove('hide');$('pickSay').textContent='Новенький? Скажи хоть, чем на жизнь зарабатываешь. Колоде это важно. Мне — не очень.';return}
+  if(b.dataset.p==='x'){focus=Math.floor(Math.random()*54);hello=pick(OTHER);start();return}
   const p=PEOPLE[+b.dataset.p];focus=p[1][Math.floor(Math.random()*p[1].length)];hello=(p[3]&&Math.random()<.3)?pick(p[3]):pick(p[2]);start()};
 $('cls').onclick=e=>{const b=e.target.closest('button');if(!b)return;focus=FOCUS[CLS[+b.dataset.c][2]];hello=pick(OTHER);start()};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
