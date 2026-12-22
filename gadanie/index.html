@@ -237,6 +237,7 @@ const PEOPLE=[
 ];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const OTHER=["Ладно, садись. Посмотрим, что у тебя за судьба.", "Новое лицо. Хорошо. Старые мне уже всё про себя рассказали. Кроме Ирвейна.", "Садись, незнакомец. Платить — после. Если понравится. Если не понравится — тоже.", "Чужим гадаю честнее. За вас мне не страшно."],ONE=["Задай вопрос. Вслух не надо — я всё равно не услышу.", "Один вопрос — одна карта. Торговаться бесполезно, я пробовал.", "Подумай о том, что не даёт уснуть. Остальное карты не интересует.", "Спрашивай. Ответ будет. Понятный — не обещаю."];
+const GRUMBLE=["Не туда. Сначала — {x}. Даже у меня есть порядок. Один.", "Куда вперёд? Сначала — {x}. Судьба подождёт, она терпеливая.", "Эту — потом. Сейчас {x}. Видишь, светится? Я не просто так старался.", "Колода обидится. Сначала — {x}.", "Так не гадают. Даже я так не гадаю. Сначала — {x}.", "Руки прочь. Сначала — {x}. По порядку, как у приличных шарлатанов."];
 const CLS=[['Плут','плут, бард','rogue'],['Воин','воин, следопыт, паладин, варвар','war'],['Маг','волшебник, чародей, колдун','wiz'],['Жрец','жрец, друид, монах','pri']];
 const POS={p1:['Ты','Это ты. Ну, ты — по версии колоды.'],p2:['Прошлое','Что было и до сих пор тянется следом.'],p3:['Настоящее','Что сейчас. Оглянись — оно где-то рядом.'],p4:['Будущее','Что будет. Не верь мне на слово, я сам себе не верю.'],p5:['Путь','Что поможет дойти. Самая важная карта, если верить книжке.'],one:['Ответ','Вот тебе ответ. Нравится он или нет — уже не моё дело.']};
 const ORDER=['p2','p3','p4','p5'];
@@ -269,7 +270,7 @@ function markNext(){document.querySelectorAll('.card.nx').forEach(c=>c.classList
   if(opened>=deal.length)return;const pos=mode==='cross'?['p1'].concat(ORDER)[opened]:'one';const k=deal.findIndex(d=>d.pos===pos);const c=document.querySelector('#table [data-k="'+k+'"]');if(c){c.classList.add('nx');c.closest('.slot').classList.add('nxs')}if(mode==='cross'&&opened>0)$('hint').textContent='Дальше — '+POS[pos][0].toLowerCase()+'. Она светится, не промахнёшься.'}
 function flip(k,b){const d=deal[k];
   if(b.classList.contains('up')){zoom(d);return}
-  if(mode==='cross'){const need=['p1'].concat(ORDER)[opened];if(need!==d.pos){$('hint').textContent='Не туда. Сначала — '+POS[need][0].toLowerCase()+'. Даже у меня есть порядок. Один.';return}}
+  if(mode==='cross'){const need=['p1'].concat(ORDER)[opened];if(need!==d.pos){$('hint').textContent=pick(GRUMBLE).replace('{x}',POS[need][0].toLowerCase());return}}
   if(busy)return;busy=true;
   reveal(d,()=>{busy=false;land(k,b,d)});
 }
